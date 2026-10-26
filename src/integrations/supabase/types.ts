@@ -14,7 +14,75 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      click_events: {
+        Row: {
+          created_at: string
+          event_name: string
+          id: string
+          target: string | null
+        }
+        Insert: {
+          created_at?: string
+          event_name: string
+          id?: string
+          target?: string | null
+        }
+        Update: {
+          created_at?: string
+          event_name?: string
+          id?: string
+          target?: string | null
+        }
+        Relationships: []
+      }
+      suggestions: {
+        Row: {
+          consent: boolean
+          created_at: string
+          email: string | null
+          id: string
+          message: string
+        }
+        Insert: {
+          consent?: boolean
+          created_at?: string
+          email?: string | null
+          id?: string
+          message: string
+        }
+        Update: {
+          consent?: boolean
+          created_at?: string
+          email?: string | null
+          id?: string
+          message?: string
+        }
+        Relationships: []
+      }
+      waitlist_signups: {
+        Row: {
+          consent: boolean
+          created_at: string
+          email: string
+          id: string
+          product_slug: string
+        }
+        Insert: {
+          consent: boolean
+          created_at?: string
+          email: string
+          id?: string
+          product_slug: string
+        }
+        Update: {
+          consent?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+          product_slug?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
