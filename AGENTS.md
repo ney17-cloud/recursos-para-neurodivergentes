@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Product and category content lives only in `src/data/catalog.ts`; UI reads from it so new products need no component changes.
+- Waitlist, suggestions and click tracking insert into Lovable Cloud tables via `src/lib/leads.ts`; tables are insert-only for visitors (no public reads) to protect emails.
+- Product pages are `/recursos/$slug`; payments are not integrated yet — add a provider later and gate by `status === "available"`.
