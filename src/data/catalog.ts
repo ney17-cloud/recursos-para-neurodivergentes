@@ -25,12 +25,12 @@ export type Category = {
 };
 
 export const categories: Category[] = [
-  { slug: "organizacion", name: "Organización y tareas", description: "Empezar, priorizar y terminar sin pelearte con tu cabeza.", icon: ListChecks, tone: "bg-brand-orange text-primary-foreground" },
+  { slug: "organizacion", name: "Organización y tareas", description: "Empezar, priorizar y terminar sin pelearte con tu cabeza.", icon: ListChecks, tone: "bg-brand-orange-dark text-primary-foreground" },
   { slug: "sensorial", name: "Sobrecarga sensorial", description: "Detectar señales y tener a mano qué hacer cuando todo es demasiado.", icon: Headphones, tone: "bg-brand-navy text-primary-foreground" },
-  { slug: "energia-social", name: "Energía social y descanso", description: "Medir tu batería y planear pausas sin culpa.", icon: BatteryMedium, tone: "bg-brand-green text-primary-foreground" },
+  { slug: "energia-social", name: "Energía social y descanso", description: "Medir tu batería y planear pausas sin culpa.", icon: BatteryMedium, tone: "bg-brand-green-dark text-primary-foreground" },
   { slug: "rutinas", name: "Rutinas y autocuidado", description: "Rutinas que se adaptan a tus días buenos y no tan buenos.", icon: Sunrise, tone: "bg-brand-yellow text-brand-navy" },
-  { slug: "viajes", name: "Viajes y experiencias accesibles", description: "Planear salidas y viajes con menos sorpresas.", icon: Luggage, tone: "bg-brand-red text-primary-foreground" },
-  { slug: "autoconocimiento", name: "Autoconocimiento y comunicación", description: "Entender cómo funcionas y explicarlo a otras personas.", icon: MessageCircleHeart, tone: "bg-brand-purple text-primary-foreground" },
+  { slug: "viajes", name: "Viajes y experiencias accesibles", description: "Planear salidas y viajes con menos sorpresas.", icon: Luggage, tone: "bg-brand-red-dark text-primary-foreground" },
+  { slug: "autoconocimiento", name: "Autoconocimiento y comunicación", description: "Entender cómo funcionas y explicarlo a otras personas.", icon: MessageCircleHeart, tone: "bg-brand-purple-dark text-primary-foreground" },
 ];
 
 export type Product = {
@@ -78,7 +78,7 @@ export const products: Product[] = [
     status: "waitlist",
     proposedContents: ["Tablero de tareas por energía", "Desarmador de tareas en micro-pasos", "Menú de arranque rápido", "Registro semanal sin culpa"],
     description: "Plantillas para desbloquear el día cuando la parálisis por tareas aparece.",
-    tone: "bg-brand-orange",
+    tone: "bg-brand-orange-dark",
   },
   {
     slug: "viajar-a-mi-manera",
@@ -92,7 +92,7 @@ export const products: Product[] = [
     status: "coming_soon",
     proposedContents: ["Planificador de viaje paso a paso", "Lista de equipaje sensorial", "Guion visual para aeropuertos y terminales", "Plan B para imprevistos"],
     description: "Herramientas nacidas de Turismo para NDs para planear viajes y salidas con menos sorpresas.",
-    tone: "bg-brand-red",
+    tone: "bg-brand-red-dark",
   },
   {
     slug: "bateria-social",
@@ -106,7 +106,7 @@ export const products: Product[] = [
     status: "waitlist",
     proposedContents: ["Medidor de batería diario", "Calculadora de planes y eventos", "Menú de recarga", "Frases para salir de un plan"],
     description: "Una herramienta visual para cuidar tu energía social sin aislarte ni sobreexigirte.",
-    tone: "bg-brand-green",
+    tone: "bg-brand-green-dark",
   },
   {
     slug: "rutinas-sin-rigidez",
@@ -120,7 +120,7 @@ export const products: Product[] = [
     status: "waitlist",
     proposedContents: ["Rutinas en tres niveles de energía", "Tarjetas de autocuidado básico", "Rastreador flexible", "Guía para retomar sin culpa"],
     description: "Plantillas de rutinas que se adaptan a ti, y no al revés.",
-    tone: "bg-brand-amber",
+    tone: "bg-brand-orange-dark",
   },
   {
     slug: "mi-manual-de-instrucciones",
@@ -134,7 +134,7 @@ export const products: Product[] = [
     status: "waitlist",
     proposedContents: ["Preguntas guía de autoconocimiento", "Plantilla de manual personal", "Versión corta para compartir", "Ideas de ajustes para pedir"],
     description: "Un cuaderno guiado para conocerte y comunicar tus necesidades con tus propias palabras.",
-    tone: "bg-brand-purple",
+    tone: "bg-brand-purple-dark",
   },
 ];
 
@@ -153,3 +153,4 @@ export const getProduct = (slug: string) => products.find((p) => p.slug === slug
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
 
 export const INSTAGRAM_URL = "https://www.instagram.com/turismoparands/";
+export const CONTACT_EMAIL = "turismoparands@gmail.com";

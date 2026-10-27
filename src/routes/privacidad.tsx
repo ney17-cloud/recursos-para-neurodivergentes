@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/data/catalog";
 
 export const Route = createFileRoute("/privacidad")({
   head: () => ({
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/privacidad")({
       <p>Si envías una sugerencia, guardamos el texto y, de forma opcional, tu correo.</p>
       <p>También registramos clics anónimos en algunos botones para saber qué recursos interesan más. No incluyen datos personales.</p>
       <p>No pedimos ni guardamos datos de salud ni datos de tarjetas. No vendemos ni compartimos tu correo.</p>
-      <p>Para pedir que borremos tus datos, escríbenos por mensaje directo a @turismoparands en Instagram.</p>
+      <p>Para pedir que borremos tus datos, escríbenos a <a className="text-brand-yellow underline break-all" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> o por mensaje directo a <a className="text-brand-yellow underline" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@turismoparands en Instagram</a>.</p>
     </article>
   ),
 });
