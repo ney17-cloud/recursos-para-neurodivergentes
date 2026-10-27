@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const faqs = [
+const faqs: [string, string][] = [
   ["¿Qué es Recursos para NDs?", "Una tienda de recursos digitales derivada de Turismo para NDs, con herramientas prácticas para situaciones cotidianas: organización, energía, necesidades sensoriales, rutinas y viajes."],
   ["¿Necesito un diagnóstico para utilizar los recursos?", "No. Son para cualquier persona a la que le sirvan, tenga diagnóstico, sospecha o simplemente sienta que las herramientas tradicionales no le funcionan."],
   ["¿Los productos son físicos o digitales?", "Todos son digitales. Cada ficha indica si el recurso es descargable, imprimible o editable."],
@@ -43,25 +43,24 @@ function Index() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden bg-brand-red-dark">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1.1fr_1fr] md:py-20">
           <div>
-            <p className="font-hand text-2xl text-brand-orange-dark">hola, cerebro diferente 👋</p>
+            <p className="font-hand text-2xl text-brand-yellow">hola, cerebro diferente 👋</p>
             <h1 className="font-display mt-3 text-5xl sm:text-6xl lg:text-7xl">
-              Herramientas para una vida que funcione <span className="text-primary">contigo</span>, no contra ti.
+              Herramientas para una vida que funcione <span className="text-brand-yellow">contigo</span>, no contra ti.
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">
               Recursos prácticos para organizarte, cuidar tu energía y hacer las cosas a tu manera. Diseñados pensando en las distintas formas de experimentar el mundo.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/" hash="recursos" onClick={() => track("hero_explore")} className={buttonVariants({ variant: "brand", size: "xl" })}>
+              <Link to="/" hash="recursos" onClick={() => track("hero_explore")} className={buttonVariants({ variant: "sun", size: "xl" })}>
                 Explorar recursos <ArrowRight aria-hidden />
               </Link>
               <NeedFinder trigger={<Button variant="line" size="xl"><Compass aria-hidden /> Descubrir qué necesito</Button>} />
             </div>
           </div>
           <div className="relative">
-            <div className="absolute -right-6 -top-6 size-40 rounded-full bg-brand-yellow" aria-hidden />
             <img src={hero} alt="Stickers ilustrados: maleta, audífonos, batería, sol y lista de tareas" width={1200} height={1200}
               className="relative rotate-2 rounded-[2rem] border-2 border-foreground shadow-card" />
             <span className="font-hand absolute -bottom-4 left-4 -rotate-3 rounded-full bg-primary px-4 py-2 text-lg text-primary-foreground sticker">
@@ -72,7 +71,7 @@ function Index() {
       </section>
 
       {/* NECESIDADES */}
-      <section className="bg-paper py-20" aria-labelledby="needs-title">
+      <section className="bg-brand-green-dark py-20" aria-labelledby="needs-title">
         <div className="mx-auto max-w-6xl px-5">
           <h2 id="needs-title" className="font-display max-w-2xl text-4xl sm:text-5xl">¿Qué te gustaría hacer un poco más fácil?</h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -82,14 +81,14 @@ function Index() {
                 <li key={c.slug}>
                   <Link
                     to={first ? "/recursos/$slug" : "/"}
-                    params={first ? { slug: first.slug } : undefined}
+                    params={first ? { slug: first.slug } : {}}
                     onClick={() => track("category_click", c.slug)}
-                    className="group flex h-full flex-col gap-4 rounded-3xl border-2 border-foreground bg-card p-6 transition-transform hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+                    className="group flex h-full flex-col gap-4 rounded-lg border border-border bg-card p-6 transition-transform hover:-translate-y-1 motion-reduce:hover:translate-y-0"
                   >
                     <span className={cn("grid size-14 place-items-center rounded-2xl sticker", c.tone)}><c.icon className="size-6" aria-hidden /></span>
                     <span className="text-xl font-bold">{c.name}</span>
                     <span className="text-muted-foreground">{c.description}</span>
-                    <span className="mt-auto inline-flex items-center gap-1 font-semibold text-primary">
+                    <span className="mt-auto inline-flex items-center gap-1 font-semibold text-brand-yellow">
                       Ver recursos <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
                     </span>
                   </Link>
@@ -101,7 +100,7 @@ function Index() {
       </section>
 
       {/* PRODUCTOS */}
-      <section id="recursos" className="scroll-mt-20 py-20" aria-labelledby="prod-title">
+      <section id="recursos" className="scroll-mt-20 bg-brand-purple-dark py-20" aria-labelledby="prod-title">
         <div className="mx-auto max-w-6xl px-5">
           <h2 id="prod-title" className="font-display text-4xl sm:text-5xl">Recursos para la vida real</h2>
           <p className="mt-4 max-w-xl text-lg text-muted-foreground">
@@ -127,9 +126,9 @@ function Index() {
           </p>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
-              { icon: Sparkles, t: "Pensados para la vida cotidiana", d: "Recursos centrados en situaciones reales.", tone: "bg-brand-orange" },
-              { icon: Shuffle, t: "Flexibles", d: "Utiliza únicamente las herramientas que te sirvan.", tone: "bg-brand-green" },
-              { icon: Clock, t: "A tu ritmo", d: "Sin obligación de completar todo ni seguir una rutina perfecta.", tone: "bg-brand-red" },
+              { icon: Sparkles, t: "Pensados para la vida cotidiana", d: "Recursos centrados en situaciones reales.", tone: "bg-brand-orange-dark" },
+              { icon: Shuffle, t: "Flexibles", d: "Utiliza únicamente las herramientas que te sirvan.", tone: "bg-brand-green-dark" },
+              { icon: Clock, t: "A tu ritmo", d: "Sin obligación de completar todo ni seguir una rutina perfecta.", tone: "bg-brand-red-dark" },
             ].map((b) => (
               <div key={b.t} className="rounded-3xl border-2 border-primary-foreground/30 p-6">
                 <span className={cn("grid size-12 place-items-center rounded-full", b.tone)}><b.icon className="size-5" aria-hidden /></span>
@@ -142,10 +141,10 @@ function Index() {
       </section>
 
       {/* VISTA PREVIA */}
-      <section className="py-20" aria-labelledby="prev-title">
+      <section className="bg-brand-orange-dark py-20" aria-labelledby="prev-title">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_1.3fr]">
           <div>
-            <p className="font-hand text-2xl text-brand-orange-dark">un vistazo</p>
+            <p className="font-hand text-2xl text-brand-yellow">un vistazo</p>
             <h2 id="prev-title" className="font-display mt-2 text-4xl sm:text-5xl">Así podrían verse</h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Estas imágenes son ejemplos de diseño conceptual, no el contenido incluido en una compra. Cuando un recurso esté listo, mostraremos sus páginas reales.
@@ -156,7 +155,7 @@ function Index() {
       </section>
 
       {/* CÓMO FUNCIONA */}
-      <section id="como-funciona" className="scroll-mt-20 bg-paper py-20" aria-labelledby="how-title">
+      <section id="como-funciona" className="scroll-mt-20 bg-brand-red-dark py-20" aria-labelledby="how-title">
         <div className="mx-auto max-w-6xl px-5">
           <h2 id="how-title" className="font-display text-4xl sm:text-5xl">Cómo funciona</h2>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
@@ -165,9 +164,9 @@ function Index() {
               { icon: FileSearch, t: "Mira qué incluye", d: "Consulta su contenido, cómo se usa y si es descargable, imprimible o editable." },
               { icon: Download, t: "Accede cuando esté listo", d: "Cuando esté disponible, cómpralo y accede al formato indicado en su ficha. Por ahora, anótate a la lista." },
             ].map((s, n) => (
-              <li key={s.t} className="relative rounded-3xl border-2 border-foreground bg-card p-6 shadow-card">
-                <span className="font-display absolute -top-5 right-6 grid size-12 place-items-center rounded-full bg-brand-yellow text-2xl sticker">{n + 1}</span>
-                <s.icon className="size-8 text-primary" aria-hidden />
+              <li key={s.t} className="relative rounded-lg border border-border bg-card p-6 shadow-card">
+                <span className="font-display absolute -top-5 right-6 grid size-12 place-items-center rounded-full bg-brand-yellow text-brand-navy text-2xl sticker">{n + 1}</span>
+                <s.icon className="size-8 text-brand-yellow" aria-hidden />
                 <h3 className="mt-4 text-xl font-bold">{s.t}</h3>
                 <p className="mt-2 text-muted-foreground">{s.d}</p>
               </li>
@@ -177,15 +176,15 @@ function Index() {
       </section>
 
       {/* COMUNIDAD */}
-      <section className="py-20">
+      <section className="bg-brand-green-dark py-20">
         <div className="mx-auto max-w-4xl px-5">
-          <div className="rounded-[2rem] border-2 border-foreground bg-brand-yellow p-8 text-center text-brand-navy shadow-card sm:p-12">
-            <Lightbulb className="mx-auto size-10" aria-hidden />
+          <div className="p-8 text-center sm:p-12">
+            <Lightbulb className="mx-auto size-10 text-brand-yellow" aria-hidden />
             <h2 className="font-display mt-4 text-4xl sm:text-5xl">¿Qué te gustaría que fuera más fácil?</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg">
               Aún no tenemos reseñas porque todavía no hay ventas. Mientras tanto, cuéntanos qué situaciones cotidianas te cuestan: tus ideas deciden qué creamos.
             </p>
-            <SuggestionDialog trigger={<Button variant="brand" size="xl" className="mt-7">Enviar una sugerencia</Button>} />
+            <SuggestionDialog trigger={<Button variant="sun" size="xl" className="mt-7">Enviar una sugerencia</Button>} />
           </div>
         </div>
       </section>
@@ -194,7 +193,7 @@ function Index() {
       <section id="sobre" className="scroll-mt-20 bg-paper py-20" aria-labelledby="about-title">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1fr_1.2fr]">
           <h2 id="about-title" className="font-display text-4xl sm:text-5xl">
-            Un proyecto que nace de <span className="text-primary">Turismo para NDs.</span>
+            Un proyecto que nace de <span className="text-brand-yellow">Turismo para NDs.</span>
           </h2>
           <div className="space-y-4 text-lg">
             <p>Recursos para NDs surge de Turismo para NDs, un proyecto de divulgación sobre neurodivergencia y accesibilidad que busca explorar formas de hacer que las experiencias cotidianas sean más accesibles.</p>
