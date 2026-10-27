@@ -17,6 +17,7 @@ export function PreviewGallery() {
   const [zoom, setZoom] = useState(false);
   const v = views[i];
   const go = (d: number) => setI((x) => (x + d + views.length) % views.length);
+  if (!v) return null;
 
   return (
     <div>
