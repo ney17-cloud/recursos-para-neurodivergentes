@@ -10,10 +10,10 @@ export function ProductCard({ product }: { product: Product }) {
   const Icon = cat?.icon ?? FileText;
   const cta = product.status === "available" ? "Ver recurso" : "Me interesa";
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl bg-card shadow-card ring-1 ring-border transition-transform hover:-translate-y-1 motion-reduce:hover:translate-y-0">
+    <article className="group flex flex-col overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-card transition-transform hover:-translate-y-1 motion-reduce:hover:translate-y-0">
       <div className={cn("relative flex h-44 items-center justify-center", product.tone)}>
         <div className="flex h-32 w-24 -rotate-6 flex-col items-center justify-center gap-2 rounded-xl bg-paper p-2 shadow-sticker transition-transform group-hover:rotate-0 motion-reduce:transform-none">
-          <Icon className="size-8 text-brand-orange-dark" aria-hidden />
+          <Icon className="size-8 text-foreground" aria-hidden />
           <span className="font-display text-center text-xs text-foreground">{product.name}</span>
         </div>
         <span className="absolute left-4 top-4 rounded-full bg-paper px-3 py-1 text-xs font-bold text-foreground">

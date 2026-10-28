@@ -1,14 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Mail } from "lucide-react";
-import { INSTAGRAM_URL, CONTACT_EMAIL } from "@/data/catalog";
-import mark from "@/assets/recursos-mark.png";
+import { Instagram } from "lucide-react";
+import { INSTAGRAM_URL } from "@/data/catalog";
 
 export function SiteFooter() {
   return (
     <footer className="bg-brand-navy text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
         <div>
-          <img src={mark} alt="" width={96} height={96} className="mb-5 size-20 rounded-2xl bg-primary-foreground object-contain p-2" />
           <p className="font-display text-3xl">Recursos <span className="font-hand normal-case text-brand-yellow">para NDs</span></p>
           <p className="mt-3 max-w-xs text-sm opacity-85">
             Herramientas digitales para la vida cotidiana neurodivergente. Un proyecto de Turismo para NDs.
@@ -20,7 +18,7 @@ export function SiteFooter() {
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline">
             <Instagram className="size-4" aria-hidden /> @turismoparands
           </a>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-start gap-2 hover:underline"><Mail className="mt-0.5 size-4 shrink-0" aria-hidden /><span className="break-all">{CONTACT_EMAIL}</span></a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="block hover:underline">Contacto (mensaje directo en Instagram)</a>
         </div>
         <div className="space-y-2 text-sm">
           <p className="font-semibold text-brand-yellow">Legal</p>

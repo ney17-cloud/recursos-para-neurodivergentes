@@ -79,7 +79,7 @@ function ProductPage() {
             <p className="font-hand text-2xl">¿te serviría?</p>
             <p className="font-display mt-1 text-3xl">Me interesa</p>
           </div>
-          <div className="rounded-b-3xl border border-border bg-card p-6 shadow-card">
+          <div className="rounded-b-3xl border-2 border-foreground bg-card p-6 shadow-card">
             {isAvailable ? (
               <p className="text-sm">La compra en línea se habilitará pronto. Por ahora, anótate para recibir el enlace.</p>
             ) : (
