@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Mail } from "lucide-react";
 import { INSTAGRAM_URL, CONTACT_EMAIL } from "@/data/catalog";
-import logo from "@/assets/turismo-logo.png.asset.json";
+import mark from "@/assets/recursos-mark.png";
 
 export function SiteFooter() {
   return (
     <footer className="bg-brand-navy text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
         <div>
-          <img src={logo.url} alt="Turismo para NDs" width={706} height={464} className="mb-5 w-44 object-contain" />
+          <img src={mark} alt="" width={96} height={96} className="mb-5 size-20 rounded-2xl bg-primary-foreground object-contain p-2" />
           <p className="font-display text-3xl">Recursos <span className="font-hand normal-case text-brand-yellow">para NDs</span></p>
           <p className="mt-3 max-w-xs text-sm opacity-85">
             Herramientas digitales para la vida cotidiana neurodivergente. Un proyecto de Turismo para NDs.
