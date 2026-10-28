@@ -21,7 +21,7 @@ export function PreviewGallery() {
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-card">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-card">
         <img src={v.src} alt={v.alt} width={1200} height={912} loading="lazy" className="aspect-[4/3] w-full object-cover" />
         <span className="absolute left-4 top-4 rounded-full bg-brand-yellow px-3 py-1 text-xs font-bold text-brand-navy">
           Ejemplo de diseño · no es contenido final

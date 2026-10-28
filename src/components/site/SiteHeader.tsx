@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import mark from "@/assets/turismo-mark.png.asset.json";
+import mark from "@/assets/recursos-mark.png";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 
@@ -15,10 +15,10 @@ const links = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2" aria-label="Recursos para NDs, inicio">
-      <img src={mark.url} alt="" className="size-12 object-contain" width={48} height={48} />
+      <img src={mark} alt="" className="size-12 object-contain" width={48} height={48} />
       <span className="leading-none">
         <span className="font-display block text-xl">Recursos</span>
-        <span className="font-hand block text-sm text-brand-yellow">para NDs</span>
+        <span className="font-hand block text-base text-primary">para NDs</span>
       </span>
     </Link>
   );
@@ -27,12 +27,12 @@ export function Logo() {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-brand-red-dark">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <Logo />
         <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
-            <Link key={l.hash} to="/" hash={l.hash} className="text-sm font-semibold hover:text-brand-yellow">
+            <Link key={l.hash} to="/" hash={l.hash} className="text-sm font-semibold hover:text-brand-orange-dark">
               {l.label}
             </Link>
           ))}
@@ -41,9 +41,9 @@ export function SiteHeader() {
           </Link>
         </nav>
         <Button
-          variant="inverse"
+          variant="ghost"
           type="button"
-          className="grid size-11 place-items-center rounded-full border-2 border-foreground md:hidden"
+          className="grid size-11 place-items-center rounded-full md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
