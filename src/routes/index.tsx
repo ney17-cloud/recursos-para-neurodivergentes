@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const faqs = [
+const faqs: [string, string][] = [
   ["¿Qué es Recursos para NDs?", "Una tienda de recursos digitales derivada de Turismo para NDs, con herramientas prácticas para situaciones cotidianas: organización, energía, necesidades sensoriales, rutinas y viajes."],
   ["¿Necesito un diagnóstico para utilizar los recursos?", "No. Son para cualquier persona a la que le sirvan, tenga diagnóstico, sospecha o simplemente sienta que las herramientas tradicionales no le funcionan."],
   ["¿Los productos son físicos o digitales?", "Todos son digitales. Cada ficha indica si el recurso es descargable, imprimible o editable."],
@@ -73,7 +73,7 @@ function Index() {
                 <li key={c.slug}>
                   <Link
                     to={first ? "/recursos/$slug" : "/"}
-                    params={first ? { slug: first.slug } : undefined}
+                    params={first ? { slug: first.slug } : {}}
                     onClick={() => track("category_click", c.slug)}
                     className="group flex h-full flex-col gap-4 rounded-3xl border-2 border-foreground bg-card p-6 transition-transform hover:-translate-y-1 motion-reduce:hover:translate-y-0"
                   >
