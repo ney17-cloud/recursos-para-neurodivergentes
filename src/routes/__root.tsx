@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { SiteFooter } from "@/components/site/SiteFooter";
 
 function NotFoundComponent() {
   return (
@@ -132,7 +131,6 @@ function RootComponent() {
       <main id="main">
         <Outlet />
       </main>
-      <SiteFooter />
     </QueryClientProvider>
   );
 }

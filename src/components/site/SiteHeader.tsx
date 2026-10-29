@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
+import recursosLogo from "@/assets/recursos-logo.asset.json";
 
 const links = [
   { hash: "recursos", label: "Recursos" },
@@ -11,17 +12,10 @@ const links = [
   { hash: "sobre", label: "Sobre el proyecto" },
 ];
 
-/** Logo temporal: reemplazar por la variante oficial basada en el logo de @turismoparands. */
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2" aria-label="Recursos para NDs, inicio">
-      <span className="grid size-10 place-items-center rounded-full bg-primary font-display text-lg text-primary-foreground sticker" aria-hidden>
-        ND
-      </span>
-      <span className="leading-none">
-        <span className="font-display block text-xl">Recursos</span>
-        <span className="font-hand block text-sm text-brand-orange-dark">para NDs</span>
-      </span>
+    <Link to="/" className="block shrink-0" aria-label="Recursos para NDs, inicio">
+      <img src={recursosLogo.url} alt="Recursos para NDs" width={288} height={177} className="h-auto w-36 rounded-lg sm:w-40" />
     </Link>
   );
 }
@@ -42,16 +36,18 @@ export function SiteHeader() {
             Explorar recursos
           </Link>
         </nav>
-        <button
+        <Button
           type="button"
-          className="grid size-11 place-items-center rounded-full border-2 border-foreground md:hidden"
+          variant="secondary"
+          size="icon"
+          className="size-11 rounded-full md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           onClick={() => setOpen((o) => !o)}
         >
           {open ? <X aria-hidden /> : <Menu aria-hidden />}
-        </button>
+        </Button>
       </div>
       {open && (
         <nav id="mobile-nav" aria-label="Móvil" className="border-t-2 border-foreground px-5 py-4 md:hidden">
