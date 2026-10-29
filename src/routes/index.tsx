@@ -5,11 +5,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ProductCard } from "@/components/site/ProductCard";
 import { NeedFinder } from "@/components/site/NeedFinder";
 import { SuggestionDialog } from "@/components/site/SuggestionDialog";
-import { PreviewGallery } from "@/components/site/PreviewGallery";
 import { categories, products, INSTAGRAM_URL } from "@/data/catalog";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
-import hero from "@/assets/hero-collage.jpg";
+import turismoLogo from "@/assets/turismo-para-nds.asset.json";
 
 const TITLE = "Recursos para NDs · Herramientas para una vida que funcione contigo";
 const DESC = "Recursos digitales prácticos para personas neurodivergentes: organización, energía social, sobrecarga sensorial, rutinas y viajes. Un proyecto de Turismo para NDs.";
@@ -44,8 +43,8 @@ function Index() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1.1fr_1fr] md:py-20">
-          <div>
+        <div className="mx-auto max-w-6xl px-5 py-12 md:py-14">
+          <div className="max-w-3xl">
             <p className="font-hand text-2xl text-brand-orange-dark">HOLA, CEREBRO DIFERENTE 👋</p>
             <h1 className="font-display mt-3 text-5xl sm:text-6xl lg:text-7xl">
               Herramientas para una vida que funcione <span className="text-primary">contigo</span>, no contra ti.
@@ -59,14 +58,6 @@ function Index() {
               </Link>
               <NeedFinder trigger={<Button variant="line" size="xl"><Compass aria-hidden /> Descubrir qué necesito</Button>} />
             </div>
-          </div>
-          <div className="relative">
-            <div className="absolute -right-6 -top-6 size-40 rounded-full bg-brand-yellow" aria-hidden />
-            <img src={hero} alt="Stickers ilustrados: maleta, audífonos, batería, sol y lista de tareas" width={1200} height={1200}
-              className="relative rotate-2 rounded-[2rem] border-2 border-foreground shadow-card" />
-            <span className="font-hand absolute -bottom-4 left-4 -rotate-3 rounded-full bg-primary px-4 py-2 text-lg text-primary-foreground sticker">
-              de Turismo para NDs
-            </span>
           </div>
         </div>
       </section>
@@ -141,20 +132,6 @@ function Index() {
         </div>
       </section>
 
-      {/* VISTA PREVIA */}
-      <section className="py-20" aria-labelledby="prev-title">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_1.3fr]">
-          <div>
-            <p className="font-hand text-2xl text-brand-orange-dark">un vistazo</p>
-            <h2 id="prev-title" className="font-display mt-2 text-4xl sm:text-5xl">Así podrían verse</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Estas imágenes son ejemplos de diseño conceptual, no el contenido incluido en una compra. Cuando un recurso esté listo, mostraremos sus páginas reales.
-            </p>
-          </div>
-          <PreviewGallery />
-        </div>
-      </section>
-
       {/* CÓMO FUNCIONA */}
       <section id="como-funciona" className="scroll-mt-20 bg-paper py-20" aria-labelledby="how-title">
         <div className="mx-auto max-w-6xl px-5">
@@ -193,9 +170,12 @@ function Index() {
       {/* SOBRE */}
       <section id="sobre" className="scroll-mt-20 bg-paper py-20" aria-labelledby="about-title">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1fr_1.2fr]">
-          <h2 id="about-title" className="font-display text-4xl sm:text-5xl">
-            Un proyecto que nace de <span className="text-primary">Turismo para NDs.</span>
-          </h2>
+          <div>
+            <h2 id="about-title" className="font-display text-4xl sm:text-5xl">
+              Un proyecto que nace de <span className="text-primary">Turismo para NDs.</span>
+            </h2>
+            <img src={turismoLogo.url} alt="Turismo para NDs" width={353} height={337} loading="lazy" className="mt-7 h-auto w-56 max-w-full rounded-lg" />
+          </div>
           <div className="space-y-4 text-lg">
             <p>Recursos para NDs surge de Turismo para NDs, un proyecto de divulgación sobre neurodivergencia y accesibilidad que busca explorar formas de hacer que las experiencias cotidianas sean más accesibles.</p>
             <p>Esta nueva etapa amplía esa idea con recursos prácticos relacionados con la organización, la energía, las necesidades sensoriales y otras situaciones de la vida diaria.</p>
@@ -223,21 +203,6 @@ function Index() {
         </div>
       </section>
 
-      {/* CTA FINAL */}
-      <section className="bg-primary py-20 text-primary-foreground">
-        <div className="mx-auto max-w-4xl px-5 text-center">
-          <h2 className="font-display text-5xl sm:text-6xl">¿Qué te gustaría hacer más fácil?</h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg opacity-90">
-            Cuéntanos qué necesitas y ayúdanos a crear recursos que tengan sentido para la vida real.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/" hash="recursos" onClick={() => track("final_explore")} className={buttonVariants({ variant: "sun", size: "xl" })}>
-              Explorar recursos
-            </Link>
-            <SuggestionDialog trigger={<Button variant="inverse" size="xl">Sugerir una idea</Button>} />
-          </div>
-        </div>
-      </section>
     </>
   );
 }

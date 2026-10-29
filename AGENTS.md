@@ -13,3 +13,4 @@
 - Product and category content lives only in `src/data/catalog.ts`; UI reads from it so new products need no component changes.
 - Waitlist, suggestions and click tracking insert into Lovable Cloud tables via `src/lib/leads.ts`; tables are insert-only for visitors (no public reads) to protect emails.
 - Product pages are `/recursos/$slug`; payments are not integrated yet — add a provider later and gate by `status === "available"`.
+- Uploaded brand logos are referenced through Lovable Assets JSON pointers; the favicon stays a real ICO file so browser icon requests work directly.
