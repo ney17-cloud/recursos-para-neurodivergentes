@@ -7,3 +7,7 @@
 - [x] Header: green translucent bar, small symbol left of the brand name, shorter bar.
 - [x] Header: yellow nav links turning white on hover; white/yellow "Explorar recursos" button that swaps on hover.
 - [x] About: red background matching the logo, logo centered under the big title, white text, yellow "Turismo para NDs".
+- [x] Hero: yellow background, white greeting, yellow h1, blue "contigo" span.
+- [x] Header: uploaded "recursosparands" wordmark image replaces the brand-name text.
+- [x] Header button: red with white text, yellow with white text on hover.
+- [x] Value section: "No necesitas" in yellow, rest of the heading white.

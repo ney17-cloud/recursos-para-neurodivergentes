@@ -42,12 +42,12 @@ function Index() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden bg-brand-yellow">
         <div className="mx-auto max-w-6xl px-5 py-12 md:py-14">
           <div className="max-w-3xl">
-            <p className="font-hand text-2xl text-brand-orange-dark">Hola, cerebro diferente 👋</p>
-            <h1 className="font-display mt-3 text-5xl sm:text-6xl lg:text-7xl">
-              Herramientas para una vida que funcione <span className="text-primary">contigo</span>, no contra ti.
+            <p className="font-hand text-2xl text-primary-foreground">Hola, cerebro diferente 👋</p>
+            <h1 className="font-display mt-3 text-5xl text-brand-yellow sm:text-6xl lg:text-7xl">
+              Herramientas para una vida que funcione <span className="text-brand-blue">contigo</span>, no contra ti.
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">
               Recursos prácticos para organizarte, cuidar tu energía y hacer las cosas a tu manera. Diseñados pensando en las distintas formas de experimentar el mundo.
@@ -111,7 +111,7 @@ function Index() {
       <section className="bg-brand-navy py-20 text-primary-foreground">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="font-display max-w-3xl text-4xl sm:text-5xl">
-            No necesitas otra lista de cosas que <span className="text-brand-yellow">deberías</span> hacer.
+            <span className="text-brand-yellow">No necesitas</span> otra lista de cosas que deberías hacer.
           </h2>
           <p className="mt-5 max-w-2xl text-lg opacity-90">
             Estos recursos buscan facilitar tareas específicas con herramientas visuales, instrucciones claras y opciones flexibles. Tú decides qué usar.
