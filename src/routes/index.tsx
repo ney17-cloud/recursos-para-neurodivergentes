@@ -168,15 +168,13 @@ function Index() {
       </section>
 
       {/* SOBRE */}
-      <section id="sobre" className="scroll-mt-20 bg-paper py-20" aria-labelledby="about-title">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1fr_1.2fr]">
-          <div>
-            <h2 id="about-title" className="font-display text-4xl sm:text-5xl">
-              Un proyecto que nace de <span className="text-primary">Turismo para NDs.</span>
-            </h2>
-            <img src={turismoLogo.url} alt="Turismo para NDs" width={353} height={337} loading="lazy" className="mt-7 h-auto w-56 max-w-full rounded-lg" />
-          </div>
-          <div className="space-y-4 text-lg">
+      <section id="sobre" className="scroll-mt-20 bg-brand-red-logo py-20 text-primary-foreground" aria-labelledby="about-title">
+        <div className="mx-auto max-w-3xl px-5 text-center">
+          <h2 id="about-title" className="font-display text-4xl sm:text-5xl">
+            Un proyecto que nace de <span className="text-brand-yellow">Turismo para NDs.</span>
+          </h2>
+          <img src={turismoLogo.url} alt="Turismo para NDs" width={353} height={337} loading="lazy" className="mx-auto mt-8 h-auto w-56 max-w-full" />
+          <div className="mx-auto mt-8 max-w-2xl space-y-4 text-left text-lg">
             <p>Recursos para NDs surge de Turismo para NDs, un proyecto de divulgación sobre neurodivergencia y accesibilidad que busca explorar formas de hacer que las experiencias cotidianas sean más accesibles.</p>
             <p>Esta nueva etapa amplía esa idea con recursos prácticos relacionados con la organización, la energía, las necesidades sensoriales y otras situaciones de la vida diaria.</p>
             <p>El objetivo es desarrollar herramientas que partan de necesidades reales y seguir explorando qué recursos pueden resultar útiles para la comunidad.</p>
@@ -187,6 +185,7 @@ function Index() {
           </div>
         </div>
       </section>
+
 
       {/* FAQ */}
       <section className="py-20" aria-labelledby="faq-title">
