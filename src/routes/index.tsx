@@ -168,7 +168,7 @@ function Index() {
       </section>
 
       {/* SOBRE */}
-      <section id="sobre" className="scroll-mt-20 bg-brand-red-logo py-20 text-primary-foreground" aria-labelledby="about-title">
+      <section id="sobre" className="scroll-mt-20 bg-brand-red-dark py-20 text-primary-foreground" aria-labelledby="about-title">
         <div className="mx-auto max-w-3xl px-5 text-center">
           <h2 id="about-title" className="font-display text-4xl sm:text-5xl">
             Un proyecto que nace de <span className="text-brand-yellow">Turismo para NDs.</span>
