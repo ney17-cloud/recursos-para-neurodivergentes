@@ -46,7 +46,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-5 py-12 md:py-14">
           <div className="max-w-3xl">
             <p className="font-hand text-2xl text-primary-foreground">Hola, cerebro diferente 👋</p>
-            <h1 className="font-display mt-3 text-5xl text-brand-yellow sm:text-6xl lg:text-7xl">
+            <h1 className="font-display mt-3 text-5xl text-primary sm:text-6xl lg:text-7xl">
               Herramientas para una vida que funcione <span className="text-brand-blue">contigo</span>, no contra ti.
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">
