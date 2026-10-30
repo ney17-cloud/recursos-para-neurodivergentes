@@ -45,7 +45,7 @@ function Index() {
       <section className="relative overflow-hidden">
         <div className="mx-auto max-w-6xl px-5 py-12 md:py-14">
           <div className="max-w-3xl">
-            <p className="font-hand text-2xl text-brand-orange-dark">HOLA, CEREBRO DIFERENTE 👋</p>
+            <p className="font-hand text-2xl text-brand-orange-dark">Hola, cerebro diferente 👋</p>
             <h1 className="font-display mt-3 text-5xl sm:text-6xl lg:text-7xl">
               Herramientas para una vida que funcione <span className="text-primary">contigo</span>, no contra ti.
             </h1>
