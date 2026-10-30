@@ -53,7 +53,7 @@ export function SiteHeader() {
         </Button>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Móvil" className="border-t-2 border-primary-foreground/25 px-5 py-4 md:hidden">
+        <nav id="mobile-nav" aria-label="Móvil" className="border-t-2 border-primary-foreground/25 bg-brand-green-logo px-5 py-4 md:hidden">
           <ul className="flex flex-col gap-3">
             {links.map((l) => (
               <li key={l.hash}>

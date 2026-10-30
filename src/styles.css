@@ -48,6 +48,7 @@
   --color-brand-purple-dark: var(--brand-purple-dark);
   --color-brand-purple: var(--brand-purple);
   --color-brand-green-logo: var(--brand-green-logo);
+  --color-brand-red-logo: var(--brand-red-logo);
   --color-cream: var(--cream);
   --color-paper: var(--paper);
   --shadow-sticker: var(--shadow-sticker-value);
@@ -71,6 +72,7 @@
   --brand-purple-dark: oklch(0.32 0.16 310); /* #48066c */
   --brand-purple: oklch(0.36 0.16 310); /* #580e80 */
   --brand-green-logo: oklch(0.445 0.123 135.5); /* logo green #32620E */
+  --brand-red-logo: #990000; /* exact background of the Turismo logo */
 
   --cream: oklch(0.975 0.015 85);
   --paper: oklch(0.995 0.005 85);
