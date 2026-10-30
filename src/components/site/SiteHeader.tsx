@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
-import recursosLogo from "@/assets/recursos-logo.asset.json";
+import recursosSymbol from "@/assets/recursos-symbol.asset.json";
 
 const links = [
   { hash: "recursos", label: "Recursos" },
@@ -14,8 +14,11 @@ const links = [
 
 export function Logo() {
   return (
-    <Link to="/" className="block shrink-0" aria-label="Recursos para NDs, inicio">
-      <img src={recursosLogo.url} alt="Recursos para NDs" width={288} height={177} className="h-auto w-36 rounded-lg sm:w-40" />
+    <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Recursos para NDs, inicio">
+      <img src={recursosSymbol.url} alt="" width={256} height={256} className="size-9 shrink-0 sm:size-10" />
+      <span className="font-hand text-2xl leading-none text-primary-foreground sm:text-[1.65rem]">
+        Recursos para NDs
+      </span>
     </Link>
   );
 }
@@ -23,16 +26,16 @@ export function Logo() {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-foreground bg-background/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+    <header className="sticky top-0 z-40 border-b-2 border-brand-green-dark bg-brand-green-logo/85 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-2">
         <Logo />
         <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
-            <Link key={l.hash} to="/" hash={l.hash} className="text-sm font-semibold hover:text-primary">
+            <Link key={l.hash} to="/" hash={l.hash} className="text-sm font-semibold text-brand-yellow transition-colors hover:text-primary-foreground">
               {l.label}
             </Link>
           ))}
-          <Link to="/" hash="recursos" onClick={() => track("nav_explore")} className={buttonVariants({ variant: "brand", size: "default" })}>
+          <Link to="/" hash="recursos" onClick={() => track("nav_explore")} className={buttonVariants({ variant: "ivory", size: "default" })}>
             Explorar recursos
           </Link>
         </nav>
@@ -50,17 +53,17 @@ export function SiteHeader() {
         </Button>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Móvil" className="border-t-2 border-foreground px-5 py-4 md:hidden">
+        <nav id="mobile-nav" aria-label="Móvil" className="border-t-2 border-primary-foreground/25 bg-brand-green-logo px-5 py-4 md:hidden">
           <ul className="flex flex-col gap-3">
             {links.map((l) => (
               <li key={l.hash}>
-                <Link to="/" hash={l.hash} onClick={() => setOpen(false)} className="block py-2 text-lg font-semibold">
+                <Link to="/" hash={l.hash} onClick={() => setOpen(false)} className="block py-2 text-lg font-semibold text-brand-yellow transition-colors hover:text-primary-foreground">
                   {l.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/" hash="recursos" onClick={() => { setOpen(false); track("nav_explore"); }} className={cn(buttonVariants({ variant: "brand", size: "xl" }), "w-full")}>
+              <Link to="/" hash="recursos" onClick={() => { setOpen(false); track("nav_explore"); }} className={cn(buttonVariants({ variant: "ivory", size: "xl" }), "w-full")}>
                 Explorar recursos
               </Link>
             </li>
