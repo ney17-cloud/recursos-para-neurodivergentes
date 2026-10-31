@@ -11,3 +11,4 @@
 - [x] Header: uploaded "recursosparands" wordmark image replaces the brand-name text.
 - [x] Header button: red with white text, yellow with white text on hover.
 - [x] Value section: "No necesitas" in yellow, rest of the heading white.
+- [x] Hero h1 in red; header wordmark with transparent background (letters only over the green bar).
