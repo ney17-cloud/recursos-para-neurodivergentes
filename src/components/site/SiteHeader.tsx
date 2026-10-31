@@ -5,7 +5,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 import recursosSymbol from "@/assets/recursos-symbol.asset.json";
-import recursosWordmark from "@/assets/recursos-wordmark.asset.json";
+import recursosWordmark from "@/assets/recursos-wordmark.png";
 
 const links = [
   { hash: "recursos", label: "Recursos" },
@@ -17,7 +17,7 @@ export function Logo() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Recursos para NDs, inicio">
       <img src={recursosSymbol.url} alt="" width={256} height={256} className="size-9 shrink-0 sm:size-10" />
-      <img src={recursosWordmark.url} alt="Recursos para NDs" width={321} height={42} className="h-7 w-auto rounded sm:h-8" />
+      <img src={recursosWordmark} alt="Recursos para NDs" width={294} height={37} className="h-7 w-auto sm:h-8" />
     </Link>
   );
 }
