@@ -13,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { CookieBanner } from "@/components/site/CookieBanner";
+import { initPixel } from "@/lib/pixel";
 
 function NotFoundComponent() {
   return (
@@ -121,6 +123,11 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    void initPixel();
+  }, []);
+
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
@@ -131,6 +138,7 @@ function RootComponent() {
       <main id="main">
         <Outlet />
       </main>
+      <CookieBanner />
     </QueryClientProvider>
   );
 }
