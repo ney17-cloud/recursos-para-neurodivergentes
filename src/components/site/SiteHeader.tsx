@@ -17,7 +17,7 @@ export function Logo() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Recursos para NDs, inicio">
       <img src={recursosSymbol.url} alt="" width={256} height={256} className="size-9 shrink-0 sm:size-10" />
-      <img src={recursosWordmark} alt="Recursos para NDs" width={294} height={37} className="h-5 w-auto sm:h-6" />
+      <img src={recursosWordmark} alt="Recursos para NDs" width={294} height={37} className="h-4 w-auto sm:h-[18px]" />
     </Link>
   );
 }
