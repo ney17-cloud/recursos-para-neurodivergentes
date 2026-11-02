@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ProductCard } from "@/components/site/ProductCard";
 import { NeedFinder } from "@/components/site/NeedFinder";
 import { SuggestionDialog } from "@/components/site/SuggestionDialog";
+import { openCookieSettings } from "@/components/site/CookieBanner";
 import { categories, products, INSTAGRAM_URL } from "@/data/catalog";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
@@ -199,6 +200,17 @@ function Index() {
               </AccordionItem>
             ))}
           </Accordion>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-muted-foreground">
+            <button type="button" onClick={openCookieSettings} className="underline underline-offset-4 hover:text-foreground">
+              Preferencias de cookies
+            </button>
+            <Link to="/privacidad" className="underline underline-offset-4 hover:text-foreground">
+              Política de privacidad
+            </Link>
+            <Link to="/terminos" className="underline underline-offset-4 hover:text-foreground">
+              Términos
+            </Link>
+          </div>
         </div>
       </section>
 

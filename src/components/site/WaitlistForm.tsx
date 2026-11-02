@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { joinWaitlist, waitlistSchema } from "@/lib/leads";
+import { trackWaitlistLead } from "@/lib/pixel";
 
 type Props = { productSlug: string; productName: string };
 
@@ -26,6 +27,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
       const r = await joinWaitlist(parsed.data);
       setAlready(r.alreadyJoined);
       setState("success");
+      void trackWaitlistLead(productSlug);
     } catch {
       setState("error");
       setError("No pudimos guardar tu registro. Intenta de nuevo en un momento.");
