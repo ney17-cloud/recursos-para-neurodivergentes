@@ -12,3 +12,8 @@
 - [x] Header button: red with white text, yellow with white text on hover.
 - [x] Value section: "No necesitas" in yellow, rest of the heading white.
 - [x] Hero h1 in red; header wordmark with transparent background (letters only over the green bar).
+- [x] Header wordmark smaller: 24 px desktop, 20 px mobile.
+- [x] Facebook Pixel 1031822686430537: regional consent banner, PageView + Lead with unique event id, privacy disclosure and cookie-preferences withdrawal path.
+- [ ] Confirm pixel event receipt in Meta Events Manager (Test Events) on the published domain; localhost did not emit the event here.
+- [ ] User to remove test signup prueba-agente@example.com from the backend.
+- [ ] Legal drafts need review before sales open; prices still "Precio por definir".
