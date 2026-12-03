@@ -21,6 +21,7 @@ export type Database = {
           id: string
           target: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_name: string
@@ -43,6 +44,7 @@ export type Database = {
           id: string
           message: string
         }
+        ComputedFields: never
         Insert: {
           consent?: boolean
           created_at?: string
@@ -67,6 +69,7 @@ export type Database = {
           id: string
           product_slug: string
         }
+        ComputedFields: never
         Insert: {
           consent: boolean
           created_at?: string
