@@ -75,20 +75,20 @@
   --brand-green-logo: oklch(0.445 0.123 135.5); /* logo green #32620E */
   --brand-red-logo: #990000; /* exact background of the Turismo logo */
 
-  --cream: oklch(0.18 0.004 80);
-  --paper: oklch(0.205 0.004 80);
+  --cream: #000000;
+  --paper: #000000;
   --background: var(--cream);
-  --foreground: oklch(0.9 0.006 80);
+  --foreground: #ffffff;
   --card: oklch(0.235 0.005 80);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.79 0.075 57);
-  --primary-foreground: oklch(0.2 0.015 57);
+  --primary: var(--brand-yellow);
+  --primary-foreground: var(--background);
   --secondary: oklch(0.29 0.008 80);
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
-  --muted-foreground: oklch(0.72 0.008 80);
+  --muted-foreground: var(--foreground);
   --accent: oklch(0.29 0.018 300);
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.77 0.1 25);
@@ -96,11 +96,11 @@
   --border: oklch(0.34 0.006 80);
   --input: oklch(0.44 0.006 80);
   --ring: oklch(0.77 0.055 290);
-  --warm-start: oklch(0.37 0.04 30);
-  --warm-end: oklch(0.46 0.055 67);
-  --cool-start: oklch(0.32 0.045 280);
-  --cool-end: oklch(0.4 0.055 330);
-  --cool-highlight: oklch(0.79 0.05 295);
+  --warm-start: var(--brand-yellow);
+  --warm-end: var(--brand-orange);
+  --cool-start: oklch(0.53 0.2 265);
+  --cool-end: oklch(0.5 0.23 310);
+  --cool-highlight: oklch(0.78 0.13 295);
   --gradient-warm: linear-gradient(125deg, var(--warm-start), var(--warm-end));
   --gradient-cool: linear-gradient(125deg, var(--cool-start), var(--cool-end));
   --shadow-sticker-value: none;
@@ -161,4 +161,25 @@
 }
 @utility accent-rule {
   border-image: linear-gradient(90deg, var(--warm-end), var(--cool-end)) 1;
+}
+
+@utility site-shell {
+  width: calc(100% - 40px);
+  max-width: 1440px;
+  margin-inline: auto;
+  @media (min-width: 768px) {
+    width: calc(100% - 64px);
+  }
+}
+
+@utility text-gradient-warm {
+  background-image: var(--gradient-warm);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-cool {
+  background-image: var(--gradient-cool);
+  background-clip: text;
+  color: transparent;
 }

@@ -12,8 +12,8 @@ export function ProductCard({ product }: { product: Product }) {
   const cta = product.status === "available" ? "Ver recurso" : "Quiero acceso anticipado";
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-      <div className={cn("relative flex h-32 items-center justify-center", product.tone)}>
-        <div className="flex h-24 w-20 flex-col items-center justify-center gap-2 rounded-xl bg-background p-2">
+      <div className="relative flex h-32 items-center justify-center bg-background">
+        <div className={cn("flex h-24 w-20 flex-col items-center justify-center gap-2 rounded-lg p-2", product.tone)}>
           <Icon className="size-8 text-foreground" aria-hidden />
           <span className="font-display text-center text-[10px] text-foreground">{product.name}</span>
         </div>

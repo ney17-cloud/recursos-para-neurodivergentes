@@ -16,3 +16,4 @@
 - Uploaded brand logos are referenced through Lovable Assets JSON pointers; the favicon stays a real ICO file so browser icon requests work directly.
 
 - Render regular and launch prices through the shared ProductPrice component, sourced only from the catalog, so listing and detail prices remain consistent.
+- Use the shared site-shell utility for wide landing-page sections; keep long prose constrained within it for comfortable reading.

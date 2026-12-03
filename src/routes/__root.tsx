@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { SiteHeader } from "@/components/site/SiteHeader";
 import { CookieBanner } from "@/components/site/CookieBanner";
 import { initPixel } from "@/lib/pixel";
 
@@ -134,7 +133,6 @@ function RootComponent() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
         Saltar al contenido
       </a>
-      <SiteHeader />
       <main id="main">
         <Outlet />
       </main>
