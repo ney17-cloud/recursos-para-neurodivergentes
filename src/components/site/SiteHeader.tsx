@@ -25,12 +25,12 @@ export function Logo() {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-brand-green-dark bg-brand-green-logo/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-2">
         <Logo />
         <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
-            <Link key={l.hash} to="/" hash={l.hash} className="text-sm font-semibold text-brand-yellow transition-colors hover:text-primary-foreground">
+            <Link key={l.hash} to="/" hash={l.hash} className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">
               {l.label}
             </Link>
           ))}
@@ -52,11 +52,11 @@ export function SiteHeader() {
         </Button>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Móvil" className="border-t-2 border-primary-foreground/25 bg-brand-green-logo px-5 py-4 md:hidden">
+        <nav id="mobile-nav" aria-label="Móvil" className="border-t border-border bg-background px-5 py-4 md:hidden">
           <ul className="flex flex-col gap-3">
             {links.map((l) => (
               <li key={l.hash}>
-                <Link to="/" hash={l.hash} onClick={() => setOpen(false)} className="block py-2 text-lg font-semibold text-brand-yellow transition-colors hover:text-primary-foreground">
+                <Link to="/" hash={l.hash} onClick={() => setOpen(false)} className="block py-2 text-lg font-semibold text-muted-foreground transition-colors hover:text-foreground">
                   {l.label}
                 </Link>
               </li>

@@ -16,14 +16,11 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        brand:
-          "rounded-full bg-primary text-primary-foreground font-semibold shadow-sticker hover:-translate-y-0.5 hover:bg-brand-red-dark motion-reduce:hover:translate-y-0 focus-visible:ring-2 focus-visible:ring-offset-2",
-        sun: "rounded-full bg-brand-yellow text-brand-navy font-semibold shadow-sticker hover:-translate-y-0.5 hover:bg-brand-amber motion-reduce:hover:translate-y-0 focus-visible:ring-2 focus-visible:ring-offset-2",
-        ivory:
-          "rounded-full bg-primary text-primary-foreground font-semibold shadow-sticker hover:-translate-y-0.5 hover:bg-brand-yellow hover:text-primary-foreground motion-reduce:hover:translate-y-0 focus-visible:ring-2 focus-visible:ring-offset-2",
-        line: "rounded-full border-2 border-foreground bg-background text-foreground font-semibold hover:bg-foreground hover:text-background focus-visible:ring-2 focus-visible:ring-offset-2",
-        inverse:
-          "rounded-full border-2 border-primary-foreground text-primary-foreground font-semibold hover:bg-primary-foreground hover:text-brand-navy focus-visible:ring-2",
+        brand: "rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-offset-2",
+        sun: "rounded-full bg-secondary text-secondary-foreground font-semibold hover:bg-accent focus-visible:ring-2",
+        ivory: "rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 focus-visible:ring-2",
+        line: "rounded-full bg-secondary text-secondary-foreground font-semibold hover:bg-accent focus-visible:ring-2",
+        inverse: "rounded-full bg-secondary text-secondary-foreground font-semibold hover:bg-accent focus-visible:ring-2",
       },
       size: {
         default: "h-9 px-4 py-2",

@@ -33,9 +33,9 @@ const faqs: [string, string][] = [
   ["¿Necesito un diagnóstico para utilizar los recursos?", "No. Son para cualquier persona a la que le sirvan, tenga diagnóstico, sospecha o simplemente sienta que las herramientas tradicionales no le funcionan."],
   ["¿Los productos son físicos o digitales?", "Todos son digitales. Cada ficha indica si el recurso es descargable, imprimible o editable."],
   ["¿Puedo utilizar los recursos desde mi celular?", "Sí, cuando la ficha lo indique. Algunos recursos tendrán versión para celular además del PDF imprimible."],
-  ["¿Cómo recibiré mi compra?", "Por ahora no hay ventas abiertas: los recursos están en validación. Cuando un recurso esté disponible, su ficha explicará cómo y en qué formato se entrega."],
+  ["¿Cómo recibiré mi compra?", "Por ahora no hay ventas abiertas: los recursos están próximos a lanzarse. Cuando un recurso esté disponible, su ficha explicará cómo y en qué formato se entrega."],
   ["¿Los recursos sustituyen la atención profesional?", "No. Son herramientas de apoyo para el día a día y no reemplazan diagnóstico, terapia ni atención médica o psicológica."],
-  ["¿Qué sucede si un producto todavía está en desarrollo?", "Puedes tocar “Me interesa” y dejar tu correo. Así sabemos qué crear primero y te avisamos cuando esté listo. No cobramos nada por anotarte."],
+  ["¿Qué sucede si un producto todavía está en desarrollo?", "Puedes tocar “Quiero acceso anticipado” y dejar tu correo. Te avisaremos apenas salga y te enviaremos acceso anticipado, sin costo ni compromiso."],
   ["¿Cómo puedo sugerir una nueva herramienta?", "Usa el botón “Sugerir una idea” en esta página. Leemos todas las propuestas."],
 ];
 
@@ -43,12 +43,12 @@ function Index() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-brand-yellow">
+      <section className="relative overflow-hidden border-b-2 accent-rule bg-background">
         <div className="mx-auto max-w-6xl px-5 py-12 md:py-14">
           <div className="max-w-3xl">
-            <p className="font-hand text-2xl text-primary-foreground">¡Hola, cerebro diferente!</p>
-            <h1 className="font-display mt-3 text-5xl text-primary sm:text-6xl lg:text-7xl">
-              Herramientas para una vida que funcione <span className="text-brand-blue">contigo</span>, no contra ti.
+            <p className="text-lg italic text-muted-foreground">¡Hola, cerebro diferente!</p>
+            <h1 className="font-display mt-3 text-5xl text-foreground sm:text-6xl lg:text-7xl">
+              Herramientas para una vida que funcione <span className="text-cool-highlight">contigo</span>, no contra ti.
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">
               Recursos prácticos para organizarte, cuidar tu energía y hacer las cosas a tu manera. Diseñados pensando en las distintas formas de experimentar el mundo.
@@ -76,9 +76,9 @@ function Index() {
                     to={first ? "/recursos/$slug" : "/"}
                     params={first ? { slug: first.slug } : {}}
                     onClick={() => track("category_click", c.slug)}
-                    className="group flex h-full flex-col gap-4 rounded-3xl border-2 border-foreground bg-card p-6 transition-transform hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+                    className="group flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-6 transition-colors hover:bg-secondary"
                   >
-                    <span className={cn("grid size-14 place-items-center rounded-2xl sticker", c.tone)}><c.icon className="size-6" aria-hidden /></span>
+                    <span className={cn("grid size-12 place-items-center rounded-lg bg-accent text-cool-highlight")}><c.icon className="size-6" aria-hidden /></span>
                     <span className="text-xl font-bold">{c.name}</span>
                     <span className="text-muted-foreground">{c.description}</span>
                     <span className="mt-auto inline-flex items-center gap-1 font-semibold text-primary">
@@ -100,7 +100,7 @@ function Index() {
             Herramientas digitales para situaciones concretas, sin fórmulas mágicas ni exigencias imposibles.
           </p>
           <p className="mt-3 inline-block rounded-full bg-accent px-4 py-2 text-sm font-semibold">
-            Todos están en validación: anótate en los que te interesen y crearemos primero los más pedidos.
+            Próximos lanzamientos · Anótate para recibir acceso anticipado, sin costo ni compromiso.
           </p>
           <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((p) => <ProductCard key={p.slug} product={p} />)}
@@ -109,21 +109,21 @@ function Index() {
       </section>
 
       {/* VALOR */}
-      <section className="bg-brand-navy py-20 text-primary-foreground">
+      <section className="bg-paper py-20 text-foreground">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="font-display max-w-3xl text-4xl sm:text-5xl">
-            <span className="text-brand-yellow">No necesitas</span> otra lista de cosas que deberías hacer.
+            <span className="text-primary">No necesitas</span> otra lista de cosas que deberías hacer.
           </h2>
           <p className="mt-5 max-w-2xl text-lg opacity-90">
             Estos recursos buscan facilitar tareas específicas con herramientas visuales, instrucciones claras y opciones flexibles. Tú decides qué usar.
           </p>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
-              { icon: Sparkles, t: "Pensados para la vida cotidiana", d: "Recursos centrados en situaciones reales.", tone: "bg-brand-orange" },
-              { icon: Shuffle, t: "Flexibles", d: "Utiliza únicamente las herramientas que te sirvan.", tone: "bg-brand-green" },
-              { icon: Clock, t: "A tu ritmo", d: "Sin obligación de completar todo ni seguir una rutina perfecta.", tone: "bg-brand-red" },
+              { icon: Sparkles, t: "Pensados para la vida cotidiana", d: "Recursos centrados en situaciones reales.", tone: "gradient-warm" },
+              { icon: Shuffle, t: "Flexibles", d: "Utiliza únicamente las herramientas que te sirvan.", tone: "gradient-cool" },
+              { icon: Clock, t: "A tu ritmo", d: "Sin obligación de completar todo ni seguir una rutina perfecta.", tone: "gradient-warm" },
             ].map((b) => (
-              <div key={b.t} className="rounded-3xl border-2 border-primary-foreground/30 p-6">
+              <div key={b.t} className="rounded-xl border border-border p-6">
                 <span className={cn("grid size-12 place-items-center rounded-full", b.tone)}><b.icon className="size-5" aria-hidden /></span>
                 <h3 className="mt-4 text-xl font-bold">{b.t}</h3>
                 <p className="mt-2 opacity-85">{b.d}</p>
@@ -143,8 +143,8 @@ function Index() {
               { icon: FileSearch, t: "Mira qué incluye", d: "Consulta su contenido, cómo se usa y si es descargable, imprimible o editable." },
               { icon: Download, t: "Accede cuando esté listo", d: "Cuando esté disponible, cómpralo y accede al formato indicado en su ficha. Por ahora, anótate a la lista." },
             ].map((s, n) => (
-              <li key={s.t} className="relative rounded-3xl border-2 border-foreground bg-card p-6 shadow-card">
-                <span className="font-display absolute -top-5 right-6 grid size-12 place-items-center rounded-full bg-brand-yellow text-2xl sticker">{n + 1}</span>
+              <li key={s.t} className="relative rounded-xl border border-border bg-card p-6 shadow-card">
+                <span className="font-display absolute -top-5 right-6 grid size-12 place-items-center rounded-full bg-accent text-cool-highlight text-2xl">{n + 1}</span>
                 <s.icon className="size-8 text-primary" aria-hidden />
                 <h3 className="mt-4 text-xl font-bold">{s.t}</h3>
                 <p className="mt-2 text-muted-foreground">{s.d}</p>
@@ -157,7 +157,7 @@ function Index() {
       {/* COMUNIDAD */}
       <section className="py-20">
         <div className="mx-auto max-w-4xl px-5">
-          <div className="rounded-[2rem] border-2 border-foreground bg-brand-yellow p-8 text-center text-brand-navy shadow-card sm:p-12">
+          <div className="border-y border-border py-12 text-center text-foreground sm:py-16">
             <Lightbulb className="mx-auto size-10" aria-hidden />
             <h2 className="font-display mt-4 text-4xl sm:text-5xl">¿Qué te gustaría que fuera más fácil?</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg">
@@ -169,10 +169,10 @@ function Index() {
       </section>
 
       {/* SOBRE */}
-      <section id="sobre" className="scroll-mt-20 bg-brand-red-logo py-20 text-primary-foreground" aria-labelledby="about-title">
+      <section id="sobre" className="scroll-mt-20 bg-paper py-20 text-foreground" aria-labelledby="about-title">
         <div className="mx-auto max-w-3xl px-5 text-center">
           <h2 id="about-title" className="font-display text-4xl sm:text-5xl">
-            Un proyecto que nace de <span className="text-brand-yellow">Turismo para NDs.</span>
+            Un proyecto que nace de <span className="text-primary">Turismo para NDs.</span>
           </h2>
           <img src={turismoLogo.url} alt="Turismo para NDs" width={353} height={337} loading="lazy" className="mx-auto mt-8 h-auto w-56 max-w-full" />
           <div className="mx-auto mt-8 max-w-2xl space-y-4 text-left text-lg">

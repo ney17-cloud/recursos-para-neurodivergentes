@@ -46,7 +46,7 @@ export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
         </DialogHeader>
         {state === "success" ? (
           <div role="status" className="rounded-2xl bg-accent p-5">
-            <CheckCircle2 className="mb-2 size-7 text-brand-green" aria-hidden />
+            <CheckCircle2 className="mb-2 size-7 text-cool-highlight" aria-hidden />
             <p className="font-semibold">¡Gracias! Recibimos tu idea.</p>
             <p className="mt-1 text-sm">La leemos con calma y nos ayuda a decidir qué crear.</p>
           </div>
@@ -62,7 +62,7 @@ export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
               className="h-12 w-full rounded-xl border-2 border-input bg-background px-4 text-base outline-none focus:border-ring" />
             {email && (
               <label className="flex items-start gap-3 text-sm">
-                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-5 accent-[var(--brand-red)]" />
+                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-5 accent-primary" />
                 <span>Acepto que me escriban sobre esta sugerencia.</span>
               </label>
             )}

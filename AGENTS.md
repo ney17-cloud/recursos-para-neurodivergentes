@@ -14,3 +14,5 @@
 - Waitlist, suggestions and click tracking insert into Lovable Cloud tables via `src/lib/leads.ts`; tables are insert-only for visitors (no public reads) to protect emails.
 - Product pages are `/recursos/$slug`; payments are not integrated yet — add a provider later and gate by `status === "available"`.
 - Uploaded brand logos are referenced through Lovable Assets JSON pointers; the favicon stays a real ICO file so browser icon requests work directly.
+
+- Render regular and launch prices through the shared ProductPrice component, sourced only from the catalog, so listing and detail prices remain consistent.

@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check } from "lucide-react";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
-import { formatPrice, getCategory, getProduct, statusLabel } from "@/data/catalog";
+import { getCategory, getProduct, statusLabel } from "@/data/catalog";
+import { ProductPrice } from "@/components/site/ProductPrice";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/recursos/$slug")({
@@ -55,36 +56,36 @@ function ProductPage() {
 
           <h2 className="mt-10 text-xl font-bold">El problema</h2>
           <p className="mt-2 text-muted-foreground">{p.problem}</p>
-          <h2 className="mt-6 text-xl font-bold">Lo que buscaría facilitar</h2>
+          <h2 className="mt-6 text-xl font-bold">Lo que te ayudará a facilitar</h2>
           <p className="mt-2 text-muted-foreground">{p.benefit}</p>
 
-          <h2 className="mt-6 text-xl font-bold">Propuesta preliminar de contenido</h2>
+          <h2 className="mt-6 text-xl font-bold">Qué incluirá</h2>
           <p className="text-sm text-muted-foreground">Puede cambiar según lo que nos cuente la comunidad.</p>
           <ul className="mt-3 space-y-2">
             {p.proposedContents.map((c) => (
               <li key={c} className="flex items-start gap-3">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand-green text-primary-foreground"><Check className="size-3.5" aria-hidden /></span>
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent text-cool-highlight"><Check className="size-3.5" aria-hidden /></span>
                 {c}
               </li>
             ))}
           </ul>
-          <dl className="mt-8 grid grid-cols-2 gap-4 rounded-2xl bg-paper p-5 text-sm">
+          <dl className="mt-8 grid gap-4 rounded-2xl bg-paper p-5 text-sm">
             <div><dt className="font-semibold">Formato</dt><dd className="text-muted-foreground">{p.format}</dd></div>
-            <div><dt className="font-semibold">Precio</dt><dd className="text-muted-foreground">{formatPrice(p)}</dd></div>
+            <div><dt className="font-semibold">Precio</dt><dd className="mt-2"><ProductPrice product={p} /></dd></div>
           </dl>
         </div>
 
         <aside className="md:sticky md:top-24 md:self-start">
-          <div className={cn("rounded-t-3xl border-2 border-b-0 border-foreground p-6 text-primary-foreground", p.tone)}>
-            <p className="font-hand text-2xl">¿te serviría?</p>
-            <p className="font-display mt-1 text-3xl">Me interesa</p>
+          <div className={cn("rounded-t-xl border border-b-0 border-border p-6 text-foreground", p.tone)}>
+            <p className="text-sm text-muted-foreground">¿te serviría?</p>
+            <p className="font-display mt-1 text-3xl">Acceso anticipado</p>
           </div>
-          <div className="rounded-b-3xl border-2 border-foreground bg-card p-6 shadow-card">
+          <div className="rounded-b-xl border border-border bg-card p-6 shadow-card">
             {isAvailable ? (
               <p className="text-sm">La compra en línea se habilitará pronto. Por ahora, anótate para recibir el enlace.</p>
             ) : (
               <p className="mb-4 text-sm text-muted-foreground">
-                Este recurso todavía no existe: está en validación. Si te anotas, sabremos que vale la pena crearlo y te avisaremos cuando esté listo. No se cobra nada.
+                Estamos afinando los últimos detalles de esta herramienta junto a la comunidad. Déjanos tu correo para avisarte apenas salga y enviarte acceso anticipado (sin costo ni compromiso).
               </p>
             )}
             <WaitlistForm productSlug={p.slug} productName={p.name} />

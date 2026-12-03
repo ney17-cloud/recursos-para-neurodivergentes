@@ -16,4 +16,9 @@
 - [x] Facebook Pixel 1031822686430537: regional consent banner, PageView + Lead with unique event id, privacy disclosure and cookie-preferences withdrawal path.
 - [ ] Confirm pixel event receipt in Meta Events Manager (Test Events) on the published domain; localhost did not emit the event here.
 - [ ] User to remove test signup prueba-agente@example.com from the backend.
-- [ ] Legal drafts need review before sales open; prices still "Precio por definir".
+- [ ] Legal drafts need review before sales open.
+# Low-stimulation redesign and launch
+- [x] Dark neutral theme with restrained warm/cool gradient accents and confirmed Anton/Inter typography.
+- [x] Upcoming-release copy and free early-access signup.
+- [x] Six approved launch prices with crossed-out regular prices; tests.
+- [x] Verify desktop/mobile and product signup view.

@@ -9,8 +9,7 @@ describe("waitlist rules", () => {
   it("accepts signup with consent and valid email", () => {
     expect(waitlistSchema.safeParse({ email: "a@b.co", productSlug: "x", consent: true }).success).toBe(true);
   });
-  it("no product is sold yet: none is available and no price is set", () => {
+  it("no product is sold before release", () => {
     expect(products.filter((p) => p.status === "available")).toHaveLength(0);
-    expect(products.every((p) => p.price === null)).toBe(true);
   });
 });

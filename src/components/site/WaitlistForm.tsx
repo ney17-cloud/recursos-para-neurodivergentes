@@ -37,7 +37,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
   if (state === "success") {
     return (
       <div role="status" className="rounded-2xl bg-accent p-5 text-accent-foreground">
-        <CheckCircle2 className="mb-2 size-7 text-brand-green" aria-hidden />
+        <CheckCircle2 className="mb-2 size-7 text-cool-highlight" aria-hidden />
         <p className="font-semibold">
           {already ? "Ya estabas en la lista." : "¡Listo! Quedaste en la lista."}
         </p>
@@ -70,7 +70,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 size-5 accent-[var(--brand-red)]"
+          className="mt-0.5 size-5 accent-primary"
         />
         <span>Acepto recibir correos sobre este recurso. No compartimos tu correo y no pedimos datos de salud.</span>
       </label>
@@ -80,7 +80,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
         </p>
       )}
       <Button type="submit" variant="brand" size="xl" className="w-full" disabled={state === "loading"}>
-        {state === "loading" ? <><Loader2 className="animate-spin" aria-hidden /> Guardando…</> : "Avísame cuando esté listo"}
+        {state === "loading" ? <><Loader2 className="animate-spin" aria-hidden /> Guardando…</> : "Quiero acceso anticipado"}
       </Button>
     </form>
   );
