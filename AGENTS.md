@@ -17,3 +17,4 @@
 
 - Render regular and launch prices through the shared ProductPrice component, sourced only from the catalog, so listing and detail prices remain consistent.
 - Use the shared site-shell utility for wide landing-page sections; keep long prose constrained within it for comfortable reading.
+- Waitlist signups are also POSTed (no-cors, JSON {recurso, correo}) to the owner Google Apps Script via `src/lib/apps-script.ts`; the Cloud insert stays as the backup copy.

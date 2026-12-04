@@ -3,6 +3,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { joinWaitlist, waitlistSchema } from "@/lib/leads";
 import { trackWaitlistLead } from "@/lib/pixel";
+import { sendToAppsScript } from "@/lib/apps-script";
 
 type Props = { productSlug: string; productName: string };
 
@@ -24,8 +25,12 @@ export function WaitlistForm({ productSlug, productName }: Props) {
     setError(null);
     setState("loading");
     try {
-      const r = await joinWaitlist(parsed.data);
+      const [r] = await Promise.all([
+        joinWaitlist(parsed.data),
+        sendToAppsScript(productName, parsed.data.email).catch(() => undefined),
+      ]);
       setAlready(r.alreadyJoined);
+      setEmail("");
       setState("success");
       void trackWaitlistLead(productSlug);
     } catch {
@@ -39,7 +44,7 @@ export function WaitlistForm({ productSlug, productName }: Props) {
       <div role="status" className="rounded-2xl bg-accent p-5 text-accent-foreground">
         <CheckCircle2 className="mb-2 size-7 text-cool-highlight" aria-hidden />
         <p className="font-semibold">
-          {already ? "Ya estabas en la lista." : "¡Listo! Quedaste en la lista."}
+          {already ? "Ya estabas en la lista." : "¡Listo! Quedaste registrado en la lista de acceso anticipado."}
         </p>
         <p className="mt-1 text-sm">
           Te escribiremos solo para contarte novedades de <strong>{productName}</strong>. Puedes pedir que borremos tu correo cuando quieras.
