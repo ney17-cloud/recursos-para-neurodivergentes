@@ -1,15 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Compass, FileSearch, Download, Instagram, Lightbulb, Sparkles, Shuffle, Clock } from "lucide-react";
+import { ArrowRight, Compass, Instagram, Lightbulb, Sparkles, Shuffle, Clock } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductCard } from "@/components/site/ProductCard";
 import { NeedFinder } from "@/components/site/NeedFinder";
 import { SuggestionDialog } from "@/components/site/SuggestionDialog";
 import { openCookieSettings } from "@/components/site/CookieBanner";
-import { categories, products, INSTAGRAM_URL } from "@/data/catalog";
+import { products, INSTAGRAM_URL } from "@/data/catalog";
 import { track } from "@/lib/leads";
 import { cn } from "@/lib/utils";
-import turismoLogo from "@/assets/turismo-para-nds.asset.json";
+import turismoLogo from "@/assets/turismo-logo-transparent.asset.json";
+import avatar from "@/assets/avatar-transparent.asset.json";
 
 const TITLE = "Recursos para NDs · Herramientas para una vida que funcione contigo";
 const DESC = "Recursos digitales prácticos para personas neurodivergentes: organización, energía social, sobrecarga sensorial, rutinas y viajes. Un proyecto de Turismo para NDs.";
@@ -32,10 +33,9 @@ const faqs: [string, string][] = [
   ["¿Qué es Recursos para NDs?", "Una tienda de recursos digitales derivada de Turismo para NDs, con herramientas prácticas para situaciones cotidianas: organización, energía, necesidades sensoriales, rutinas y viajes."],
   ["¿Necesito un diagnóstico para utilizar los recursos?", "No. Son para cualquier persona a la que le sirvan, tenga diagnóstico, sospecha o simplemente sienta que las herramientas tradicionales no le funcionan."],
   ["¿Los productos son físicos o digitales?", "Todos son digitales. Cada ficha indica si el recurso es descargable, imprimible o editable."],
-  ["¿Puedo utilizar los recursos desde mi celular?", "Sí, cuando la ficha lo indique. Algunos recursos tendrán versión para celular además del PDF imprimible."],
-  ["¿Cómo recibiré mi compra?", "Por ahora no hay ventas abiertas: los recursos están próximos a lanzarse. Cuando un recurso esté disponible, su ficha explicará cómo y en qué formato se entrega."],
+  ["¿Puedo utilizar los recursos desde mi celular?", "Sí. Todos los archivos se pueden abrir y leer desde el celular, y en los recursos donde la ficha lo indique incluiremos además una versión diseñada específicamente para pantalla móvil (con formato vertical y letra cómoda) junto al PDF imprimible."],
+  ["¿Cómo recibiré mi compra?", "Las compras se harán a través de Hotmart. Por ahora no hay ventas abiertas: cuando un recurso esté disponible, recibirás el acceso por Hotmart y su ficha explicará en qué formato se entrega."],
   ["¿Los recursos sustituyen la atención profesional?", "No. Son herramientas de apoyo para el día a día y no reemplazan diagnóstico, terapia ni atención médica o psicológica."],
-  ["¿Qué sucede si un producto todavía está en desarrollo?", "Puedes tocar “Quiero acceso anticipado” y dejar tu correo. Te avisaremos apenas salga y te enviaremos acceso anticipado, sin costo ni compromiso."],
   ["¿Cómo puedo sugerir una nueva herramienta?", "Usa el botón “Sugerir una idea” en esta página. Leemos todas las propuestas."],
 ];
 
@@ -44,8 +44,8 @@ function Index() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden border-b-2 accent-rule bg-background">
-        <div className="mx-auto max-w-6xl px-5 py-12 md:py-14">
-          <div className="max-w-3xl">
+        <div className="site-shell grid items-center gap-8 py-12 md:grid-cols-[minmax(0,1fr)_auto] md:py-14">
+          <div className="min-w-0 max-w-3xl">
             <p className="text-lg italic text-muted-foreground">¡Hola, cerebro diferente!</p>
             <h1 className="font-display mt-3 text-5xl text-foreground sm:text-6xl lg:text-7xl">
               Herramientas para una vida que funcione <span className="text-cool-highlight">contigo</span>, no contra ti.
@@ -60,41 +60,13 @@ function Index() {
               <NeedFinder trigger={<Button variant="line" size="xl"><Compass aria-hidden /> Descubrir qué necesito</Button>} />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* NECESIDADES */}
-      <section className="bg-paper py-20" aria-labelledby="needs-title">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 id="needs-title" className="font-display max-w-2xl text-4xl sm:text-5xl">¿Qué te gustaría hacer un poco más fácil?</h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((c) => {
-              const first = products.find((p) => p.category === c.slug);
-              return (
-                <li key={c.slug}>
-                  <Link
-                    to={first ? "/recursos/$slug" : "/"}
-                    params={first ? { slug: first.slug } : {}}
-                    onClick={() => track("category_click", c.slug)}
-                    className="group flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-6 transition-colors hover:bg-secondary"
-                  >
-                    <span className={cn("grid size-12 place-items-center rounded-lg bg-accent text-cool-highlight")}><c.icon className="size-6" aria-hidden /></span>
-                    <span className="text-xl font-bold">{c.name}</span>
-                    <span className="text-muted-foreground">{c.description}</span>
-                    <span className="mt-auto inline-flex items-center gap-1 font-semibold text-primary">
-                      Ver recursos <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <img src={avatar.url} alt="" aria-hidden className="mx-auto h-auto w-56 shrink-0 sm:w-72 lg:w-96" />
         </div>
       </section>
 
       {/* PRODUCTOS */}
       <section id="recursos" className="scroll-mt-20 py-20" aria-labelledby="prod-title">
-        <div className="mx-auto max-w-6xl px-5">
+        <div className="site-shell">
           <h2 id="prod-title" className="font-display text-4xl sm:text-5xl">Recursos para la vida real</h2>
           <p className="mt-4 max-w-xl text-lg text-muted-foreground">
             Herramientas digitales para situaciones concretas, sin fórmulas mágicas ni exigencias imposibles.
@@ -110,7 +82,7 @@ function Index() {
 
       {/* VALOR */}
       <section className="bg-paper py-20 text-foreground">
-        <div className="mx-auto max-w-6xl px-5">
+        <div className="site-shell">
           <h2 className="font-display max-w-3xl text-4xl sm:text-5xl">
             <span className="text-primary">No necesitas</span> otra lista de cosas que deberías hacer.
           </h2>
@@ -133,27 +105,6 @@ function Index() {
         </div>
       </section>
 
-      {/* CÓMO FUNCIONA */}
-      <section id="como-funciona" className="scroll-mt-20 bg-paper py-20" aria-labelledby="how-title">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 id="how-title" className="font-display text-4xl sm:text-5xl">Cómo funciona</h2>
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              { icon: Compass, t: "Encuentra tu recurso", d: "Busca uno que responda a una necesidad concreta." },
-              { icon: FileSearch, t: "Mira qué incluye", d: "Consulta su contenido, cómo se usa y si es descargable, imprimible o editable." },
-              { icon: Download, t: "Accede cuando esté listo", d: "Cuando esté disponible, cómpralo y accede al formato indicado en su ficha. Por ahora, anótate a la lista." },
-            ].map((s, n) => (
-              <li key={s.t} className="relative rounded-xl border border-border bg-card p-6 shadow-card">
-                <span className="font-display absolute -top-5 right-6 grid size-12 place-items-center rounded-full bg-accent text-cool-highlight text-2xl">{n + 1}</span>
-                <s.icon className="size-8 text-primary" aria-hidden />
-                <h3 className="mt-4 text-xl font-bold">{s.t}</h3>
-                <p className="mt-2 text-muted-foreground">{s.d}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* COMUNIDAD */}
       <section className="py-20">
         <div className="mx-auto max-w-4xl px-5">
@@ -161,7 +112,7 @@ function Index() {
             <Lightbulb className="mx-auto size-10" aria-hidden />
             <h2 className="font-display mt-4 text-4xl sm:text-5xl">¿Qué te gustaría que fuera más fácil?</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg">
-              Aún no tenemos reseñas porque todavía no hay ventas. Mientras tanto, cuéntanos qué situaciones cotidianas te cuestan: tus ideas deciden qué creamos.
+              Cuéntanos qué situaciones cotidianas te cuestan: tus ideas deciden qué creamos.
             </p>
             <SuggestionDialog trigger={<Button variant="brand" size="xl" className="mt-7">Enviar una sugerencia</Button>} />
           </div>
@@ -171,10 +122,10 @@ function Index() {
       {/* SOBRE */}
       <section id="sobre" className="scroll-mt-20 bg-paper py-20 text-foreground" aria-labelledby="about-title">
         <div className="mx-auto max-w-3xl px-5 text-center">
-          <h2 id="about-title" className="font-display text-4xl sm:text-5xl">
-            Un proyecto que nace de <span className="text-primary">Turismo para NDs.</span>
+          <h2 id="about-title" className="font-display flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-4xl sm:text-5xl">
+            <span>Un proyecto que nace de</span>
+            <img src={turismoLogo.url} alt="Turismo para NDs" loading="lazy" className="inline-block h-14 w-auto sm:h-20" />
           </h2>
-          <img src={turismoLogo.url} alt="Turismo para NDs" width={353} height={337} loading="lazy" className="mx-auto mt-8 h-auto w-56 max-w-full" />
           <div className="mx-auto mt-8 max-w-2xl space-y-4 text-left text-lg">
             <p>Recursos para NDs surge de Turismo para NDs, un proyecto de divulgación sobre neurodivergencia y accesibilidad que busca explorar formas de hacer que las experiencias cotidianas sean más accesibles.</p>
             <p>Esta nueva etapa amplía esa idea con recursos prácticos relacionados con la organización, la energía, las necesidades sensoriales y otras situaciones de la vida diaria.</p>
