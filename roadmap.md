@@ -24,8 +24,8 @@
 - [x] Verify desktop/mobile and product signup view.
 
 # December visual updates and comments
-- [ ] Pure black background, white text, vivid warm/cool gradient details and narrower margins.
-- [ ] Transparent supplied avatar beside the main title and centered transparent Turismo logo.
-- [ ] Remove header, needs and how-it-works sections; revise community, mobile and Hotmart FAQ copy.
-- [ ] Identify and remove the FAQ marked “elimina este” (awaiting clarification).
-- [ ] Verify desktop/mobile and reply to comment threads.
+- [x] Pure black background, white text, vivid warm/cool gradient details and narrower margins.
+- [x] Transparent supplied avatar beside the main title and centered transparent Turismo logo.
+- [x] Remove header, needs and how-it-works sections; revise community, mobile and Hotmart FAQ copy.
+- [x] Remove the product-in-development FAQ, as clarified by the user.
+- [x] Verify desktop/mobile and reply to all seven remaining comment threads.
