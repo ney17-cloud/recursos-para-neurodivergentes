@@ -13,7 +13,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card">
       <div className="relative flex h-32 items-center justify-center bg-background">
-        <div className={cn("flex h-24 w-20 flex-col items-center justify-center gap-2 rounded-lg p-2", product.tone)}>
+        <div className="gradient-cool flex h-24 w-20 flex-col items-center justify-center gap-2 rounded-lg p-2">
           <Icon className="size-8 text-foreground" aria-hidden />
           <span className="font-display text-center text-[10px] text-foreground">{product.name}</span>
         </div>

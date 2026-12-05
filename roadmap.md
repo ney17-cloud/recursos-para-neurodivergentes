@@ -29,3 +29,9 @@
 - [x] Remove header, needs and how-it-works sections; revise community, mobile and Hotmart FAQ copy.
 - [x] Remove the product-in-development FAQ, as clarified by the user.
 - [x] Verify desktop/mobile and reply to all seven remaining comment threads.
+
+# December 5 logo and comment adjustments
+- [x] Add the transparent Recursos para NDs logo above the greeting, slightly narrower than the phrase.
+- [x] Move the value section before products, use warm value icons and cool product previews and explore button.
+- [x] Center the About copy, title and logo, with the logo below the title.
+- [x] Add the copyright line, verify desktop/mobile and reply to all six comment threads.
