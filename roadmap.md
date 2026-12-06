@@ -35,3 +35,9 @@
 - [x] Move the value section before products, use warm value icons and cool product previews and explore button.
 - [x] Center the About copy, title and logo, with the logo below the title.
 - [x] Add the copyright line, verify desktop/mobile and reply to all six comment threads.
+
+# December 6 patterns, comments and AI advisor
+- [x] Center and slightly reduce the hero logo; apply the three open comment threads.
+- [x] Add subtle symbol-only side patterns to the lower landing and early-access card.
+- [x] Add a validated AI Gateway catalog recommender without storing visitor descriptions.
+- [x] Test recommendation rules, exercise the real advisor, verify desktop/mobile and reply to comments.

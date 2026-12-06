@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check } from "lucide-react";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
+import { SideLogoPattern } from "@/components/site/SideLogoPattern";
 import { getCategory, getProduct, statusLabel } from "@/data/catalog";
 import { ProductPrice } from "@/components/site/ProductPrice";
 import { cn } from "@/lib/utils";
@@ -75,12 +76,13 @@ function ProductPage() {
           </dl>
         </div>
 
-        <aside className="md:sticky md:top-24 md:self-start">
-          <div className={cn("rounded-t-xl border border-b-0 border-border p-6 text-foreground", p.tone)}>
+        <aside className="relative overflow-hidden md:sticky md:top-24 md:self-start">
+          <SideLogoPattern sideWidth="18%" className="z-30 block" />
+          <div className={cn("relative z-20 rounded-t-xl border border-b-0 border-border p-6 text-foreground", p.tone)}>
             <p className="text-sm text-muted-foreground">¿te serviría?</p>
             <p className="font-display mt-1 text-3xl">Acceso anticipado</p>
           </div>
-          <div className="rounded-b-xl border border-border bg-card p-6 shadow-card">
+          <div className="relative z-20 rounded-b-xl border border-border bg-card p-6 shadow-card">
             {isAvailable ? (
               <p className="text-sm">La compra en línea se habilitará pronto. Por ahora, anótate para recibir el enlace.</p>
             ) : (
