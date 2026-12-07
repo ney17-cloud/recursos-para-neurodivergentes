@@ -15,7 +15,6 @@ export const Route = createFileRoute("/privacidad")({
   }),
   component: () => (
     <article className="mx-auto max-w-3xl space-y-4 px-5 py-16 text-lg">
-      <p className="rounded-xl bg-accent p-4 text-sm font-semibold">Borrador provisional: esta política aún no es definitiva y debe revisarse antes de abrir ventas.</p>
       <h1 className="font-display text-5xl">Política de privacidad</h1>
       <p>Solo guardamos el correo que nos das con tu permiso, junto con el recurso que te interesó, para avisarte de novedades sobre ese recurso.</p>
       <p>Si envías una sugerencia, guardamos el texto y, de forma opcional, tu correo.</p>
