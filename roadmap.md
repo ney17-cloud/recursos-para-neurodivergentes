@@ -41,3 +41,8 @@
 - [x] Add subtle symbol-only side patterns to the lower landing and early-access card.
 - [x] Add a validated AI Gateway catalog recommender without storing visitor descriptions.
 - [x] Test recommendation rules, exercise the real advisor, verify desktop/mobile and reply to comments.
+
+# December 7 product-page comments
+- [x] Remove status labels and “¿te serviría?” from every resource page.
+- [x] Use the cool purple gradient on every early-access heading and green checks.
+- [x] Verify resource pages and reply to all four comment threads.

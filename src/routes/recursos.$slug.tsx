@@ -2,9 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check } from "lucide-react";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { SideLogoPattern } from "@/components/site/SideLogoPattern";
-import { getCategory, getProduct, statusLabel } from "@/data/catalog";
+import { getCategory, getProduct } from "@/data/catalog";
 import { ProductPrice } from "@/components/site/ProductPrice";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/recursos/$slug")({
   loader: ({ params }) => {
@@ -49,7 +48,6 @@ function ProductPage() {
       <div className="mt-8 grid gap-12 md:grid-cols-[1.2fr_1fr]">
         <div>
           <div className="flex flex-wrap gap-2 text-xs font-bold">
-            <span className="rounded-full bg-accent px-3 py-1">{statusLabel[p.status]}</span>
             {cat && <span className="rounded-full bg-secondary px-3 py-1">{cat.name}</span>}
           </div>
           <h1 className="font-display mt-4 text-5xl sm:text-6xl">{p.name}</h1>
@@ -65,7 +63,7 @@ function ProductPage() {
           <ul className="mt-3 space-y-2">
             {p.proposedContents.map((c) => (
               <li key={c} className="flex items-start gap-3">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent text-cool-highlight"><Check className="size-3.5" aria-hidden /></span>
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand-green text-foreground"><Check className="size-3.5" aria-hidden /></span>
                 {c}
               </li>
             ))}
@@ -78,9 +76,8 @@ function ProductPage() {
 
         <aside className="relative overflow-hidden md:sticky md:top-24 md:self-start">
           <SideLogoPattern sideWidth="18%" className="z-30 block" />
-          <div className={cn("relative z-20 rounded-t-xl border border-b-0 border-border p-6 text-foreground", p.tone)}>
-            <p className="text-sm text-muted-foreground">¿te serviría?</p>
-            <p className="font-display mt-1 text-3xl">Acceso anticipado</p>
+          <div className="gradient-cool relative z-20 rounded-t-xl border border-b-0 border-border p-6 text-foreground">
+            <p className="font-display text-3xl">Acceso anticipado</p>
           </div>
           <div className="relative z-20 rounded-b-xl border border-border bg-card p-6 shadow-card">
             {isAvailable ? (
