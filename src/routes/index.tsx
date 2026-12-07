@@ -6,7 +6,6 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { NeedFinder } from "@/components/site/NeedFinder";
 import { SuggestionDialog } from "@/components/site/SuggestionDialog";
 import { ResourceAdvisor } from "@/components/site/ResourceAdvisor";
-import { SideLogoPattern } from "@/components/site/SideLogoPattern";
 import { openCookieSettings } from "@/components/site/CookieBanner";
 import { products, INSTAGRAM_URL } from "@/data/catalog";
 import { track } from "@/lib/leads";
@@ -114,7 +113,6 @@ function Index() {
       </section>
 
       <div className="relative">
-        <SideLogoPattern />
 
         {/* COMUNIDAD */}
         <section className="border-b-2 accent-rule py-20">

@@ -1,7 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check } from "lucide-react";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
-import { SideLogoPattern } from "@/components/site/SideLogoPattern";
 import { getCategory, getProduct } from "@/data/catalog";
 import { ProductPrice } from "@/components/site/ProductPrice";
 
@@ -75,7 +74,6 @@ function ProductPage() {
         </div>
 
         <aside className="relative overflow-hidden md:sticky md:top-24 md:self-start">
-          <SideLogoPattern sideWidth="18%" className="z-30 block" />
           <div className="gradient-cool relative z-20 rounded-t-xl border border-b-0 border-border p-6 text-foreground">
             <p className="font-display text-3xl">Acceso anticipado</p>
           </div>
