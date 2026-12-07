@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { sendSuggestionToAppsScript } from "@/lib/apps-script";
 import { sendSuggestion, suggestionSchema, track } from "@/lib/leads";
 
 export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
@@ -28,8 +29,13 @@ export function SuggestionDialog({ trigger }: { trigger: ReactNode }) {
     setError(null);
     setState("loading");
     try {
-      await sendSuggestion(parsed.data);
+      await Promise.all([
+        sendSuggestion(parsed.data),
+        sendSuggestionToAppsScript(parsed.data.message, parsed.data.email ?? "").catch(() => undefined),
+      ]);
+      setMessage(""); setEmail(""); setConsent(false);
       setState("success");
+      setTimeout(() => { setOpen(false); setState("idle"); }, 2500);
     } catch {
       setState("error");
       setError("No pudimos enviar tu idea. Intenta de nuevo.");

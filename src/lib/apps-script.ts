@@ -10,3 +10,13 @@ export async function sendToAppsScript(recurso: string, correo: string) {
     body: JSON.stringify({ recurso, correo }),
   });
 }
+
+/** Sends a visitor idea to the same Apps Script, tagged as a suggestion. */
+export async function sendSuggestionToAppsScript(idea: string, correo: string) {
+  await fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ tipo: "sugerencia", idea, correo }),
+  });
+}
