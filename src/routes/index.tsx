@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Compass, Instagram, Lightbulb, Sparkles, Shuffle, Clock } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Compass, Instagram, Lightbulb } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -44,50 +44,69 @@ const faqs: [string, string][] = [
 function Index() {
   return (
     <>
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+        <div className="site-shell flex items-center justify-between gap-4 py-3">
+          <Link to="/" aria-label="Recursos para NDs, inicio" className="shrink-0">
+            <img src={recursosLogo.url} alt="Recursos para NDs" width={262} height={149} className="h-11 w-auto" />
+          </Link>
+          <nav aria-label="Principal" className="hidden items-center gap-8 text-sm font-semibold md:flex">
+            <Link to="/" hash="recursos" className="hover:text-primary">Recursos</Link>
+            <Link to="/" hash="sobre" className="hover:text-primary">Sobre el proyecto</Link>
+            <Link to="/" hash="preguntas" className="hover:text-primary">Preguntas frecuentes</Link>
+          </nav>
+          <SuggestionDialog trigger={<Button variant="soft" size="lg">Sugerir una idea <ArrowUpRight aria-hidden /></Button>} />
+        </div>
+      </header>
+
       {/* HERO */}
-      <section className="relative overflow-hidden border-y-2 accent-rule bg-background">
-        <div className="site-shell grid items-center gap-8 py-12 md:grid-cols-[minmax(0,1fr)_auto] md:py-14">
-          <div className="min-w-0 max-w-3xl">
-            <div className="w-fit max-w-full text-center">
-              <img src={recursosLogo.url} alt="Recursos para NDs" width={262} height={149} className="mx-auto mb-5 h-auto w-40 max-w-full" />
-              <p className="text-lg italic text-muted-foreground">¡Hola, cerebro diferente!</p>
-            </div>
-            <h1 className="font-display mt-3 text-5xl text-foreground sm:text-6xl lg:text-7xl">
+      <section className="border-b border-border">
+        <div className="site-shell grid items-center gap-10 py-14 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:py-20">
+          <div className="min-w-0">
+            <p className="eyebrow">¡Hola, cerebro diferente!</p>
+            <h1 className="font-display mt-4 text-5xl text-foreground sm:text-6xl lg:text-7xl">
               Herramientas para una vida que funcione <span className="text-cool-highlight">contigo</span>, no contra ti.
             </h1>
-            <p className="mt-6 max-w-lg text-lg text-muted-foreground">
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
               Recursos prácticos para organizarte, cuidar tu energía y hacer las cosas a tu manera. Diseñados pensando en las distintas formas de experimentar el mundo.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/" hash="recursos" onClick={() => track("hero_explore")} className={cn(buttonVariants({ variant: "line", size: "xl" }), "rounded-full")}>
-                Explorar recursos <ArrowRight aria-hidden />
+              <Link to="/" hash="recursos" onClick={() => track("hero_explore")} className={buttonVariants({ variant: "line", size: "xl" })}>
+                Explorar recursos <ArrowDown aria-hidden />
               </Link>
-              <NeedFinder trigger={<Button variant="line" size="xl" className="rounded-full"><Compass aria-hidden /> Descubrir qué necesito</Button>} />
+              <NeedFinder trigger={<Button variant="soft" size="xl"><Compass aria-hidden /> Descubrir qué necesito</Button>} />
             </div>
           </div>
-          <img src={avatar.url} alt="" aria-hidden className="mx-auto h-auto w-56 shrink-0 sm:w-72 lg:w-96" />
+          <div className="relative rounded-3xl border border-border bg-card p-8">
+            <div aria-hidden className="absolute inset-10 rounded-full border border-border" />
+            <div aria-hidden className="absolute inset-16 rounded-full bg-accent/60" />
+            <img src={avatar.url} alt="" aria-hidden className="relative mx-auto h-auto w-56 sm:w-72" />
+            <span className="eyebrow absolute bottom-6 left-6 rounded-md border border-border bg-background/70 px-3 py-1.5">A tu manera</span>
+          </div>
         </div>
       </section>
 
       {/* VALOR */}
-      <section className="border-b-2 accent-rule bg-paper py-20 text-foreground">
+      <section className="border-b border-border py-20 text-foreground">
         <div className="site-shell">
-          <h2 className="font-display max-w-3xl text-4xl sm:text-5xl">
-            <span className="text-primary">No necesitas</span> otra lista de cosas que deberías hacer.
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg opacity-90">
-            Estos recursos buscan facilitar tareas específicas con herramientas visuales, instrucciones claras y opciones flexibles. Tú decides qué usar.
-          </p>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 md:items-end">
+            <div>
+              <p className="eyebrow">Menos exigencias, más apoyo</p>
+              <h2 className="font-display mt-3 max-w-2xl text-4xl sm:text-5xl">No necesitas otra lista de cosas que deberías hacer.</h2>
+            </div>
+            <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">
+              Estos recursos buscan facilitar tareas específicas con herramientas visuales, instrucciones claras y opciones flexibles. Tú decides qué usar.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
-              { icon: Sparkles, t: "Pensados para la vida cotidiana", d: "Recursos centrados en situaciones reales.", tone: "gradient-warm" },
-              { icon: Shuffle, t: "Flexibles", d: "Utiliza únicamente las herramientas que te sirvan.", tone: "gradient-warm" },
-              { icon: Clock, t: "A tu ritmo", d: "Sin obligación de completar todo ni seguir una rutina perfecta.", tone: "gradient-warm" },
-            ].map((b) => (
-              <div key={b.t} className="rounded-xl border border-border p-6">
-                <span className={cn("grid size-12 place-items-center rounded-full", b.tone)}><b.icon className="size-5" aria-hidden /></span>
-                <h3 className="mt-4 text-xl font-bold">{b.t}</h3>
-                <p className="mt-2 opacity-85">{b.d}</p>
+              { t: "Para la vida cotidiana", d: "Recursos centrados en situaciones reales." },
+              { t: "Flexibles", d: "Usa únicamente las herramientas que te sirvan." },
+              { t: "A tu ritmo", d: "Sin obligación de completar todo ni seguir una rutina perfecta." },
+            ].map((b, i) => (
+              <div key={b.t} className="rounded-xl border border-border bg-card p-6">
+                <p className="eyebrow">0{i + 1} /</p>
+                <h3 className="mt-3 text-lg font-bold">{b.t}</h3>
+                <p className="mt-2 text-muted-foreground">{b.d}</p>
               </div>
             ))}
           </div>
@@ -97,7 +116,7 @@ function Index() {
       <ResourceAdvisor />
 
       {/* PRODUCTOS */}
-      <section id="recursos" className="scroll-mt-20 border-b-2 accent-rule py-20" aria-labelledby="prod-title">
+      <section id="recursos" className="scroll-mt-20 border-b border-border py-20" aria-labelledby="prod-title">
         <div className="site-shell">
           <h2 id="prod-title" className="font-display text-4xl sm:text-5xl">Recursos para la vida real</h2>
           <p className="mt-4 max-w-xl text-lg text-muted-foreground">
@@ -115,7 +134,7 @@ function Index() {
       <div className="relative">
 
         {/* COMUNIDAD */}
-        <section className="border-b-2 accent-rule py-20">
+        <section className="border-b border-border py-20">
           <div className="relative z-20 mx-auto max-w-4xl px-5">
             <div className="py-12 text-center text-foreground sm:py-16">
               <Lightbulb className="mx-auto size-10" aria-hidden />
@@ -129,7 +148,7 @@ function Index() {
         </section>
 
         {/* SOBRE */}
-        <section id="sobre" className="scroll-mt-20 border-b-2 accent-rule bg-paper py-20 text-foreground" aria-labelledby="about-title">
+        <section id="sobre" className="scroll-mt-20 border-b border-border bg-paper py-20 text-foreground" aria-labelledby="about-title">
           <div className="relative z-20 mx-auto max-w-3xl px-5 text-center">
             <h2 id="about-title" className="font-display flex flex-col items-center justify-center gap-5 text-4xl sm:text-5xl">
               <span>Un proyecto que nace de</span>
@@ -148,7 +167,7 @@ function Index() {
         </section>
 
         {/* FAQ */}
-        <section className="border-b-2 accent-rule py-20" aria-labelledby="faq-title">
+        <section id="preguntas" className="scroll-mt-20 border-b border-border py-20" aria-labelledby="faq-title">
           <div className="relative z-20 mx-auto max-w-3xl px-5">
             <h2 id="faq-title" className="font-display text-4xl sm:text-5xl">Preguntas frecuentes</h2>
             <Accordion type="single" collapsible className="mt-8">
